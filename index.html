@@ -255,10 +255,15 @@
   .album-view.active { display: block; }
   .home-view.hidden { display: none; }
   .back-btn {
-    background: var(--cream); border: 0; padding: 10px 18px;
-    border-radius: 999px; cursor: pointer; font-size: 12px;
-    margin-bottom: 14px; font-weight: 600;
+    background: var(--ink); color: white; border: 0;
+    padding: 10px 20px 10px 16px; border-radius: 999px; cursor: pointer;
+    font-size: 12px; margin-bottom: 20px; font-weight: 600;
+    letter-spacing: 0.4px; text-transform: uppercase;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    font-family: inherit; transition: all 0.15s;
   }
+  .back-btn:hover { background: #000; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+  .back-btn:active { transform: translateY(0); }
   .chapter-hero { background: var(--cream); border-radius: var(--radius); padding: 32px; margin-bottom: 16px; }
   .chapter-hero h1 {
     font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 0.95;
@@ -607,7 +612,8 @@
 
   /* Chapters cover button */
   .chapters-summary { position: relative; }
-  .stats-cover-btn {
+  .story-photo { position: relative; }
+  .stats-cover-btn, .story-cover-btn {
     position: absolute; top: 14px; right: 14px; z-index: 5;
     background: rgba(255,255,255,0.9); color: var(--ink); border: 0;
     padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 11px;
@@ -615,7 +621,7 @@
     backdrop-filter: blur(6px); font-family: inherit;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
-  .stats-cover-btn:hover { background: white; }
+  .stats-cover-btn:hover, .story-cover-btn:hover { background: white; }
 
   /* 5x2 photo grid: row 1 pinned, row 2 random */
   .photo-strip {
@@ -664,13 +670,22 @@
   .photo-strip .strip-tile .strip-del { right: 6px; padding: 4px 8px; font-size: 12px; line-height: 1; }
   .photo-strip .strip-tile:hover .strip-edit,
   .photo-strip .strip-tile:hover .strip-del { opacity: 1; }
-  .photo-strip .strip-tile .strip-cap {
-    position: absolute; bottom: 8px; left: 8px; right: 8px;
-    color: white; font-size: 11px; font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-    opacity: 0; transition: opacity 0.2s;
+  .photo-strip .strip-tile::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
   }
-  .photo-strip .strip-tile:hover .strip-cap { opacity: 1; }
+  .photo-strip .strip-tile.empty::after { display: none; }
+  .photo-strip .strip-tile .strip-cap {
+    position: absolute; bottom: 10px; left: 10px; right: 10px;
+    color: white; font-size: 12px; font-weight: 700;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    line-height: 1.3;
+    letter-spacing: 0.15px;
+    z-index: 3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .photo-strip-empty {
     padding: 60px 20px; text-align: center; color: var(--ink-2);
     font-size: 13px; border: 2px dashed rgba(0,0,0,0.15);
@@ -731,7 +746,7 @@
 <div class="wrap">
 
   <div class="nav">
-    <div class="brand">SANDY</div>
+    <div class="brand">SANDY &amp; ARPITA</div>
     <div class="tagline">
       <span>Our Story, Together</span>
       <span class="fb-status" id="fbStatus" title="Firebase connection status">
@@ -772,7 +787,7 @@
             <p>This little corner of the internet is our diary. Every photo, every caption, every place we've been together, kept in one place we can always come back to.</p>
           </div>
         </div>
-        <div class="story-photo empty" id="storyPhoto"></div>
+        <div class="story-photo empty" id="storyPhoto"><button class="cover-btn story-cover-btn" onclick="pickStoryCover(event)">Change cover</button><input type="file" id="storyFile" accept="image/*" style="display:none" onchange="handleStoryCoverPick(event)"></div>
       </div>
       <div class="photo-strip" id="photoStrip"></div>
     </div>
@@ -1036,7 +1051,7 @@
   let memories = [];
   let trips = [];
   let currentTripId = null;
-  let settings = { heroImage: '', heroFocalY: 22, chaptersImage: '', chaptersFocalY: 22 };
+  let settings = { heroImage: '', heroFocalY: 22, chaptersImage: '', chaptersFocalY: 22, storyImage: '', storyFocalY: 22 };
   let stripImages = [null, null, null, null, null];  // 5 slots
   const ICON_COLORS = ['', 'blue', 'green', 'rose', 'violet'];
 
@@ -1147,6 +1162,15 @@
     }
     renderHome();
   }, (err) => { console.error("Chapters settings error:", err); });
+
+  onSnapshot(doc(db, "settings", "story"), (snap) => {
+    if (snap.exists()) {
+      const d = snap.data();
+      settings.storyImage = d.image || '';
+      settings.storyFocalY = d.focalY != null ? d.focalY : 22;
+    }
+    renderHome();
+  }, (err) => { console.error("Story settings error:", err); });
 
   for (let i = 0; i < 5; i++) {
     onSnapshot(doc(db, "settings", "strip_" + i), (snap) => {
@@ -1283,6 +1307,19 @@
     document.body.appendChild(inp);
     inp.click();
   };
+  window.pickStoryCover = (e) => {
+    if (e) e.stopPropagation();
+    document.getElementById('storyFile').click();
+  };
+
+  window.handleStoryCoverPick = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    window._coverMode = 'story';
+    await _openCoverModal(file, settings.storyFocalY ?? 22, 'Change story photo', 'Save as story cover');
+    e.target.value = '';
+  };
+
   window.pickChaptersCover = (e) => {
     if (e) e.stopPropagation();
     document.getElementById('chaptersFile').click();
@@ -1388,6 +1425,12 @@
       // Strip slot save
       const idx = window._coverMode.slice(6);
       await setDoc(doc(db, "settings", "strip_" + idx), {
+        image: finalUrl,
+        focalY: Math.round(currentFocalY),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } else if (window._coverMode === 'story') {
+      await setDoc(doc(db, "settings", "story"), {
         image: finalUrl,
         focalY: Math.round(currentFocalY),
         updatedAt: serverTimestamp()
@@ -2160,7 +2203,11 @@
     }
 
     const storyPhoto = document.getElementById('storyPhoto');
-    if (memories.length >= 1) {
+    if (settings.storyImage) {
+      storyPhoto.classList.remove('empty');
+      storyPhoto.style.backgroundImage = 'url("' + settings.storyImage + '")';
+      storyPhoto.style.backgroundPosition = 'center ' + (settings.storyFocalY ?? 22) + '%';
+    } else if (memories.length >= 1) {
       storyPhoto.classList.remove('empty');
       const sp = memories[Math.min(1, memories.length-1)];
       storyPhoto.style.backgroundImage = 'url("' + sp.image + '")';
@@ -2194,7 +2241,11 @@
     const pool = memories.filter(m => !pinnedImages.has(m.image));
     const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 5);
     shuffled.forEach(m => {
-      const cap = (m.caption || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      let cap = (m.caption || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      if (!cap || cap === 'Untitled') {
+        const trip = trips.find(t => t.id === m.tripId);
+        cap = trip ? (trip.emoji ? trip.emoji + ' ' : '') + escapeHtml(trip.name) : '';
+      }
       stripHtml += '<div class="strip-tile" onclick="openTrip(\'' + (m.tripId || '') + '\')">' +
         '<img src="' + m.image + '" alt="" loading="lazy">' +
         (cap ? '<div class="strip-cap">' + cap + '</div>' : '') +
