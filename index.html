@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f2ebdd;
+    --cream-2: #ece3d0;
+    --cream-3: #e8dfc9;
+    --ink: #1a1613;
+    --ink-2: #6b625a;
+    --accent: #2d2925;
+    --radius: 26px;
+    --radius-sm: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Helvetica Neue", -apple-system, "Segoe UI", sans-serif;
+    background: #efe7d6;
+    color: var(--ink);
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 12px; }
+
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px 22px;
+    font-size: 12px;
+  }
+  .brand { font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+  .brand::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .tagline { color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+  .fb-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+    background: #fff3cd; color: #856404;
+    transition: background 0.3s, color 0.3s;
+  }
+  .fb-status.connected { background: #d4edda; color: #155724; }
+  .fb-status.error { background: #f8d7da; color: #721c24; }
+  .fb-status .fb-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #856404;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .fb-status.connected .fb-dot { background: #28a745; animation: none; }
+  .fb-status.error .fb-dot { background: #dc3545; animation: pulse 0.8s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* HERO */
+  .hero-card {
+    background: var(--cream); border-radius: var(--radius);
+    margin-bottom: 20px; overflow: hidden; position: relative;
+    aspect-ratio: 16/10;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 34px; color: white;
+  }
+  .hero-card.has-photo::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: var(--bg); background-size: cover; background-position: var(--bg-pos, center 22%);
+    z-index: 0;
+  }
+  .hero-card.has-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+  }
+  .hero-card > * { position: relative; z-index: 2; }
+  .hero-card.empty { color: var(--ink); background: var(--cream-2); }
+  .hero-card.empty .placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    z-index: 0;
+  }
+  .hero-card h1 {
+    font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 0.9;
+    letter-spacing: -2px; text-transform: uppercase; margin: 0; max-width: 600px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; background: rgba(255,255,255,0.9); color: var(--ink);
+    border-radius: 999px; font-size: 12px; font-weight: 500;
+    align-self: flex-start; backdrop-filter: blur(8px);
+    border: 0; cursor: pointer; font-family: inherit;
+  }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-self: flex-start; }
+  .upload-btn-float {
+    position: absolute; top: 20px; right: 20px; z-index: 3;
+    padding: 10px 16px; border: 0; cursor: pointer; font-family: inherit;
+    background: rgba(255,255,255,0.92); color: var(--ink);
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(8px);
+  }
+  .upload-btn-float:hover { background: white; }
+  .upload-btn-float:disabled { opacity: 0.6; cursor: wait; }
+
+  /* CHAPTERS SUMMARY */
+  .chapters-summary {
+    background: var(--cream); border-radius: var(--radius);
+    margin-bottom: 20px; overflow: hidden; position: relative;
+    padding: 34px; min-height: 480px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .chapters-summary .bg { position: absolute; inset: 0; background-size: cover; background-position: center 22%; z-index: 0; }
+  .chapters-summary .fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(242,235,221,0.1) 0%, rgba(242,235,221,0.7) 60%, rgba(242,235,221,0.98) 100%);
+    z-index: 1;
+  }
+  .chapters-summary > *:not(.bg):not(.fade):not(.stats-cover-btn) { position: relative; z-index: 2; }
+  .chapters-summary h2 {
+    font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 0.95;
+    letter-spacing: -1.4px; text-transform: uppercase; margin: 0;
+    color: white; max-width: 400px; text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+  }
+  .chapters-summary.empty h2 { color: var(--ink); text-shadow: none; }
+  .stat-list { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+  .stat-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 18px; background: rgba(255,255,255,0.92);
+    border-radius: 999px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .stat-row:hover { background: white; transform: translateX(4px); }
+  .stat-row .icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 12px; font-weight: 700; flex-shrink: 0;
+    background: #e8b872;
+  }
+  .stat-row .icon.blue { background: #6b8ec7; }
+  .stat-row .icon.green { background: #7ea87a; }
+  .stat-row .icon.rose { background: #c47f8a; }
+  .stat-row .icon.violet { background: #9370b8; }
+
+  /* STORY */
+  .story-section { margin-bottom: 20px; }
+  .story-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; margin-bottom: 20px; }
+  .story-text {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 40px 36px; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 340px;
+  }
+  .story-text h2 {
+    font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 0.95;
+    letter-spacing: -1.2px; text-transform: uppercase; margin: 0 0 20px;
+  }
+  .story-text p { font-size: 13px; color: var(--ink); line-height: 1.7; margin: 0 0 12px; }
+  .story-text p:last-child { margin-bottom: 0; }
+  .story-photo {
+    background: var(--cream-2); border-radius: var(--radius); overflow: hidden;
+    min-height: 340px; background-size: cover; background-position: center 22%; position: relative;
+  }
+  .story-photo.empty::after {
+    content: 'Add a photo to any chapter to fill this';
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    text-align: center; padding: 20px;
+  }
+  .story-wide {
+    background: var(--cream-2); border-radius: var(--radius); overflow: hidden;
+    aspect-ratio: 16/6; background-size: cover; background-position: center 22%; position: relative;
+  }
+  .story-wide.empty::after {
+    content: 'Your favourite moment will show here';
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* FLEET */
+  .fleet { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .fleet .row-label {
+    grid-column: 1; background: var(--cream-2); border-radius: var(--radius); overflow: hidden;
+    position: relative; aspect-ratio: 3/4;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 24px; color: white; background-size: cover; background-position: center 22%;
+  }
+  .fleet .row-label::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.35));
+    z-index: 0;
+  }
+  .fleet .row-label > * { position: relative; z-index: 1; }
+  .fleet .row-label.empty { color: var(--ink); background: var(--cream-2); }
+  .fleet .row-label.empty::after { display: none; }
+  .fleet .row-label h3 {
+    font-size: 28px; font-weight: 800; line-height: 0.95;
+    letter-spacing: -1px; text-transform: uppercase; margin: 0;
+    max-width: 180px; text-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+  .fleet .row-label.empty h3 { text-shadow: none; }
+  .fleet .row-label .pill { align-self: flex-start; font-size: 11px; padding: 8px 14px; }
+  .fleet .tile {
+    background: var(--cream); border-radius: var(--radius-sm);
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    cursor: pointer; transition: transform 0.15s;
+  }
+  .fleet .tile:hover { transform: translateY(-3px); }
+  .fleet .tile img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center 22%; border-radius: 12px; display: block; }
+  .fleet .tile .t-title { font-weight: 700; font-size: 14px; letter-spacing: -0.2px; }
+  .fleet .tile .t-sub { font-size: 12px; color: var(--ink-2); margin-top: -6px; }
+  .fleet .tile .t-desc { font-size: 12px; color: var(--ink); line-height: 1.55; margin-top: 4px; }
+  .fleet .tile.empty {
+    background: var(--cream-2); justify-content: center; align-items: center;
+    color: var(--ink-2); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    text-align: center; padding: 30px;
+  }
+
+  /* FORM */
+  .form-card {
+    background: var(--cream); padding: 36px; border-radius: var(--radius);
+    margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
+  }
+  .form-card .left h2 {
+    font-size: clamp(32px, 3.6vw, 44px); font-weight: 800; line-height: 0.9;
+    letter-spacing: -1.2px; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .form-card p.desc { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin: 0 0 20px; }
+  .info-block { font-size: 12px; line-height: 1.7; margin-bottom: 10px; }
+  .info-block .label { color: var(--ink-2); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+  hr.divider { border: 0; border-top: 1px solid rgba(0,0,0,0.08); margin: 16px 0; }
+  input, textarea, select {
+    width: 100%; padding: 14px 16px; margin-bottom: 10px;
+    border: 0; border-radius: 14px; background: white;
+    font-size: 13px; font-family: inherit; color: var(--ink);
+  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--ink); }
+  .field-label { font-size: 11px; color: var(--ink-2); margin: 4px 4px 6px; letter-spacing: 0.3px; }
+  .radio-group { background: white; border-radius: 14px; padding: 4px; margin-bottom: 10px; }
+  .radio-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; font-size: 13px; cursor: pointer; border-radius: 10px;
+  }
+  .radio-row:hover { background: var(--cream); }
+  .radio-row input { width: auto; margin: 0; accent-color: var(--ink); }
+  button.submit {
+    width: 100%; padding: 14px; border: 0; background: var(--accent); color: #f2ebdd;
+    border-radius: 14px; font-weight: 600; font-size: 13px;
+    cursor: pointer; letter-spacing: 0.5px; margin-top: 6px;
+  }
+  button.submit:hover { background: #000; }
+  button.submit:disabled { opacity: 0.6; cursor: wait; }
+
+  /* Album detail */
+  .album-view { display: none; }
+  .album-view.active { display: block; }
+  .home-view.hidden { display: none; }
+  .back-btn {
+    background: var(--cream); border: 0; padding: 10px 18px;
+    border-radius: 999px; cursor: pointer; font-size: 12px;
+    margin-bottom: 14px; font-weight: 600;
+  }
+  .chapter-hero { background: var(--cream); border-radius: var(--radius); padding: 32px; margin-bottom: 16px; }
+  .chapter-hero h1 {
+    font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 0.95;
+    letter-spacing: -1.4px; text-transform: uppercase; margin: 0;
+  }
+  .chapter-hero .count { color: var(--ink-2); font-size: 13px; margin-top: 8px; }
+  .photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .photo-card { background: var(--cream); border-radius: 20px; overflow: hidden; }
+  .photo-card img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 22%; display: block; }
+  .photo-card .info { padding: 14px 16px; }
+  .photo-card .info .cap { font-weight: 700; font-size: 14px; }
+  .photo-card .info .note { font-size: 12px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
+  .photo-card .info .date { font-size: 11px; color: var(--ink-2); margin-top: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .photo-card .del { background: transparent; border: 0; color: #a04040; font-size: 11px; cursor: pointer; padding: 6px 0 0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  footer { text-align: center; padding: 30px 20px 10px; color: var(--ink-2); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* Loading */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #f2ebdd;
+    padding: 12px 22px; border-radius: 999px;
+    font-size: 13px; z-index: 100;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    display: none;
+  }
+  .toast.show { display: block; }
+  .spinner {
+    width: 14px; height: 14px; border: 2px solid rgba(242,235,221,0.3);
+    border-top-color: #f2ebdd; border-radius: 50%;
+    animation: spin 0.7s linear infinite; display: inline-block; vertical-align: -2px; margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Upload Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(26,22,19,0.65);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; animation: fadeIn 0.2s;
+  }
+  .modal-backdrop.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 32px; max-width: 520px; width: 100%;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } }
+  .modal h2 {
+    font-size: 30px; font-weight: 800; line-height: 0.95;
+    letter-spacing: -1px; text-transform: uppercase; margin: 0 0 6px;
+  }
+  .modal .mo-sub { color: var(--ink-2); font-size: 13px; margin: 0 0 20px; }
+  .modal .preview-wrap {
+    position: relative; width: 100%; aspect-ratio: 16/10;
+    border-radius: 16px; overflow: hidden;
+    background: var(--cream-2);
+    cursor: grab; user-select: none;
+    margin-bottom: 20px;
+    touch-action: none;
+  }
+  .modal .preview-wrap:active { cursor: grabbing; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.92); display: none;
+    align-items: center; justify-content: center;
+    padding: 20px; flex-direction: column;
+  }
+  .lightbox.active { display: flex; }
+  .lb-img {
+    max-width: 100%; max-height: 85vh;
+    object-fit: contain; border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lb-caption {
+    color: white; font-size: 14px; margin-top: 16px;
+    text-align: center; max-width: 600px; opacity: 0.9;
+  }
+  .lb-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); color: white;
+    border: 0; font-size: 24px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px); transition: background 0.15s;
+  }
+  .lb-close:hover { background: rgba(255,255,255,0.28); }
+  .cat-card img { cursor: zoom-in; }
+    .rotate-btn {
+    position: absolute; top: 10px; left: 10px; z-index: 5;
+    width: 36px; height: 36px; border-radius: 50%; border: 0;
+    background: rgba(0,0,0,0.65); color: white; cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px); transition: background 0.15s;
+    font-family: inherit;
+  }
+  .rotate-btn:hover { background: rgba(0,0,0,0.85); }
+  .edit-preview-wrap {
+    position: relative; width: 100%; aspect-ratio: 4/3;
+    border-radius: 14px; overflow: hidden; background: var(--cream-2);
+    margin-bottom: 18px;
+  }
+  .edit-preview {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.2s;
+  }
+  .modal .preview {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+    display: block; pointer-events: none;
+  }
+  .modal .drag-hint {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.65); color: white;
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 11px; letter-spacing: 0.3px; font-weight: 500;
+    pointer-events: none; backdrop-filter: blur(4px);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .modal .drag-hint.hidden { opacity: 0; transition: opacity 0.3s; }
+  .modal .focal-pos {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.65); color: white;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 10px; font-weight: 600;
+    pointer-events: none; letter-spacing: 0.5px;
+  }
+  .modal .quality-toggle { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .modal .quality-toggle .qopt {
+    border: 1.5px solid rgba(0,0,0,0.12); border-radius: 14px; padding: 10px 10px;
+    cursor: pointer; background: transparent; text-align: left; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .modal .quality-toggle .qopt:hover:not(.disabled) { border-color: rgba(0,0,0,0.3); }
+  .modal .quality-toggle .qopt.active { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+  .modal .quality-toggle .qopt.disabled { opacity: 0.45; cursor: not-allowed; }
+  .modal .quality-toggle .qopt .qt { font-weight: 700; font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .modal .quality-toggle .qopt .qs { font-size: 11px; opacity: 0.75; margin-top: 3px; }
+  .modal .field-label { margin-top: 12px; }
+  .modal .modal-actions {
+    display: flex; gap: 10px; margin-top: 20px;
+  }
+  .modal .modal-actions .cancel-btn {
+    flex: 0 0 auto; background: transparent; border: 1px solid rgba(0,0,0,0.15);
+    padding: 14px 22px; border-radius: 14px; font-weight: 600;
+    font-size: 13px; cursor: pointer; font-family: inherit; color: var(--ink);
+  }
+  .modal .modal-actions .cancel-btn:hover { background: rgba(0,0,0,0.05); }
+  .modal .modal-actions button.submit { flex: 1; margin-top: 0; }
+
+  @media (max-width: 780px) {
+    .story-row, .form-card { grid-template-columns: 1fr; }
+    .fleet { grid-template-columns: 1fr; }
+    .fleet .row-label { aspect-ratio: 16/9; }
+    .fleet .tile img { aspect-ratio: 16/10; }
+    .hero-card { aspect-ratio: 4/5; padding: 24px; }
+    .chapters-summary { padding: 24px; }
+  }
+  /* ==================== TRIPS ==================== */
+  .trips-section { margin: 40px 0 30px; }
+  .trips-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 22px; border-bottom: 1.5px solid rgba(0,0,0,0.15); padding-bottom: 14px; }
+  .trips-header h2 { font-size: 32px; font-weight: 800; letter-spacing: -1px; text-transform: uppercase; margin: 0; }
+  .trips-header .add-trip-btn {
+    background: var(--ink); color: var(--cream); border: 0;
+    padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 12px;
+    letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer;
+    font-family: inherit;
+  }
+  .trips-header .add-trip-btn:hover { opacity: 0.85; }
+  .trips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .trips-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .trips-grid { grid-template-columns: 1fr; } }
+  .trip-card {
+    background: white; padding: 12px 12px 20px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .trip-card:nth-child(3n+1) { transform: rotate(-1.5deg); }
+  .trip-card:nth-child(3n+2) { transform: rotate(1deg); }
+  .trip-card:nth-child(3n+3) { transform: rotate(-0.6deg); }
+  .trip-card:hover { transform: translateY(-4px) rotate(0) !important; }
+  .trip-card::before {
+    content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    width: 70px; height: 22px; background: rgba(220,200,150,0.6);
+    border: 1px solid rgba(180,160,110,0.4);
+  }
+  .trip-card .cover { width: 100%; aspect-ratio: 4/3; background-size: cover; background-position: center; background-color: var(--cream-2); position: relative; }
+  .trip-card .trip-cover-btn {
+    position: absolute; top: 8px; right: 8px; z-index: 2;
+    background: rgba(255,255,255,0.9); color: var(--ink); border: 0;
+    padding: 6px 12px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
+    opacity: 0; transition: opacity 0.15s; backdrop-filter: blur(6px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-family: inherit;
+  }
+  .trip-card:hover .trip-cover-btn { opacity: 1; }
+  .trip-card .trip-cover-btn:hover { background: white; }
+  .trip-card .t-title {
+    font-family: 'Caveat', cursive; font-size: 28px; font-weight: 700;
+    margin-top: 12px; line-height: 1.1; display: flex; align-items: center; gap: 6px;
+  }
+  .trip-card .t-meta { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+  .trip-card .t-pill { display: inline-block; margin-top: 8px; padding: 4px 12px; border: 1.2px solid var(--ink); border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .trip-card.new-trip {
+    background: transparent; border: 2px dashed rgba(0,0,0,0.25);
+    display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 4/4.2; transform: rotate(0) !important;
+    box-shadow: none;
+  }
+  .trip-card.new-trip::before { display: none; }
+  .trip-card.new-trip:hover { border-color: var(--ink); background: rgba(0,0,0,0.03); }
+  .trip-card.new-trip .plus { font-size: 40px; color: var(--ink-2); font-weight: 300; }
+  .trip-card.new-trip .lbl { font-size: 13px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ==================== TRIP DETAIL VIEW ==================== */
+  .trip-detail { display: none; }
+  .trip-detail.active { display: block; }
+  .home-view.hidden { display: none; }
+
+  .trip-hero { display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; margin: 20px 0 60px; }
+  @media (max-width: 900px) { .trip-hero { grid-template-columns: 1fr; gap: 20px; } }
+  .trip-info { position: relative; }
+  .trip-info h1 {
+    font-family: 'Caveat', cursive; font-weight: 700; font-size: 72px;
+    margin: 0 0 20px; line-height: 1; letter-spacing: -1px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .trip-info .dates, .trip-info .locs { font-size: 15px; color: var(--ink); font-weight: 500; margin-bottom: 6px; }
+  .trip-info .locs { margin-bottom: 24px; }
+  .trip-info .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--ink); padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; margin-bottom: 30px;
+  }
+  .trip-info .airplane {
+    height: 40px; margin: 20px 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40"><path d="M5 20 Q 40 5, 80 25 T 160 20" stroke="%235c4a3a" stroke-width="1.5" fill="none" stroke-dasharray="3,4"/><text x="160" y="28" font-size="26">%E2%9C%88</text></svg>') no-repeat left center;
+    background-size: contain;
+  }
+  .trip-info .tnote { font-family: 'Caveat', cursive; font-size: 26px; line-height: 1.35; color: var(--ink); max-width: 320px; }
+  .trip-info .actions { display: flex; gap: 8px; margin-top: 20px; }
+  .trip-info .actions button {
+    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer;
+    border: 1.5px solid rgba(0,0,0,0.2); background: transparent; color: var(--ink);
+    font-family: inherit;
+  }
+  .trip-info .actions button:hover { border-color: var(--ink); }
+  .trip-info .actions .delete { color: #a04040; }
+
+  .scrapbook { position: relative; height: 560px; min-width: 300px; }
+  @media (max-width: 900px) { .scrapbook { height: 400px; } }
+  .polaroid {
+    position: absolute; background: white; padding: 10px 10px 40px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.2s, z-index 0s;
+  }
+  .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+  .polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .polaroid .pcap {
+    position: absolute; bottom: 8px; left: 10px; right: 10px;
+    font-family: 'Caveat', cursive; font-size: 15px; color: var(--ink-2); text-align: center;
+  }
+  .polaroid::before {
+    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    width: 55px; height: 20px; background: rgba(220,200,150,0.55);
+    border: 1px solid rgba(180,160,110,0.4);
+  }
+
+  .cat-section { margin: 50px 0; }
+  .cat-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 22px; padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.15);
+  }
+  .cat-head h2 { font-weight: 800; font-size: 28px; letter-spacing: -1px; text-transform: uppercase; margin: 0; }
+  .cat-head h2 .cnt { font-size: 13px; color: var(--ink-2); font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: 12px; }
+  .cat-head .add { font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; cursor: pointer; background: transparent; border: 0; font-family: inherit; }
+  .cat-head .add:hover { color: var(--ink); }
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media (max-width: 780px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .cat-card {
+    background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.15s;
+  }
+  .cat-card:hover { transform: translateY(-2px); }
+  .cat-card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .cat-card.landscape { grid-column: span 2; }
+  .cat-card.landscape img { aspect-ratio: 4/3; }
+  @media (max-width: 780px) {
+    .cat-card.landscape { grid-column: span 2; }
+  }
+  /* Orientation toggle */
+  .orient-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .orient-toggle .oopt {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 14px 12px; background: white; border: 1.5px solid rgba(0,0,0,0.12);
+    border-radius: 12px; cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .orient-toggle .oopt:hover { border-color: var(--ink); }
+  .orient-toggle .oopt.active { border-color: var(--ink); background: var(--ink); color: white; }
+  .orient-toggle .oicon { background: currentColor; border-radius: 3px; opacity: 0.85; }
+  .orient-toggle .ot { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  /* Preview wrap adapts to orientation */
+  .modal .preview-wrap.pw-portrait { aspect-ratio: 3/4; max-height: 380px; margin-left: auto; margin-right: auto; max-width: 300px; }
+  .modal .preview-wrap.pw-landscape { aspect-ratio: 4/3; }
+  .cat-card .cc-info { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; background: white; }
+  .cc-head { display: flex; gap: 12px; align-items: flex-start; }
+  .cc-icon {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    background: #e8f0fe; color: #1a73e8;
+  }
+  .cc-icon.food    { background: #e8f0fe; color: #1a73e8; }
+  .cc-icon.places  { background: #e6f4ea; color: #137333; }
+  .cc-icon.moments { background: #fce8f4; color: #c2185b; }
+  .cc-icon.sunsets { background: #fef4e0; color: #d97706; }
+  .cc-icon.us      { background: #f3e8fd; color: #7c3aed; }
+  .cc-icon.custom  { background: rgba(0,0,0,0.06); color: var(--ink); }
+  .cc-text { flex: 1; min-width: 0; }
+  .cc-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .cc-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cc-date-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-left: 46px; }
+  .cc-cal { color: #1a73e8; font-size: 14px; }
+  .cc-date { color: #1a73e8; font-weight: 600; font-size: 13px; }
+  .cc-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-left: 46px; }
+  .cc-edit {
+    background: rgba(0,0,0,0.05); color: var(--ink); border: 0;
+    padding: 7px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .cc-edit:hover { background: rgba(0,0,0,0.09); }
+  .cc-del {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(0,0,0,0.05); border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 18px; line-height: 1; padding: 0;
+  }
+  .cc-del:hover { background: #fce8e8; color: #a04040; }
+
+  /* Chapters cover button */
+  .chapters-summary { position: relative; }
+  .stats-cover-btn {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    background: rgba(255,255,255,0.9); color: var(--ink); border: 0;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
+    backdrop-filter: blur(6px); font-family: inherit;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .stats-cover-btn:hover { background: white; }
+
+  /* 5x2 photo grid: row 1 pinned, row 2 random */
+  .photo-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin: 20px 0 30px;
+  }
+  .photo-strip .strip-tile {
+    aspect-ratio: 3/4;
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    cursor: pointer; transition: transform 0.2s;
+    position: relative; background: var(--cream-2);
+  }
+  .photo-strip .strip-tile:hover { transform: translateY(-3px); }
+  .photo-strip .strip-tile img {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+  }
+  .photo-strip .strip-tile .strip-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .photo-strip .strip-tile.pinned { background: var(--cream-2); }
+  .photo-strip .strip-tile.empty {
+    background: rgba(0,0,0,0.04); border: 2px dashed rgba(0,0,0,0.15);
+    box-shadow: none; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 11px; text-align: center; padding: 8px;
+    font-weight: 600;
+  }
+  .photo-strip .strip-tile.empty:hover { border-color: var(--ink); background: rgba(0,0,0,0.06); color: var(--ink); }
+  .photo-strip .pin-badge {
+    position: absolute; top: 6px; left: 6px; z-index: 4;
+    background: rgba(0,0,0,0.7); color: white; padding: 3px 8px;
+    border-radius: 999px; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.3px; backdrop-filter: blur(4px);
+  }
+  .photo-strip .strip-tile .strip-edit,
+  .photo-strip .strip-tile .strip-del {
+    position: absolute; top: 6px; z-index: 5;
+    background: rgba(0,0,0,0.75); color: white; border: 0;
+    padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 600;
+    cursor: pointer; opacity: 0; transition: opacity 0.15s;
+    text-transform: uppercase; letter-spacing: 0.3px; font-family: inherit;
+    backdrop-filter: blur(4px);
+  }
+  .photo-strip .strip-tile .strip-edit { right: 40px; }
+  .photo-strip .strip-tile .strip-del { right: 6px; padding: 4px 8px; font-size: 12px; line-height: 1; }
+  .photo-strip .strip-tile:hover .strip-edit,
+  .photo-strip .strip-tile:hover .strip-del { opacity: 1; }
+  .photo-strip .strip-tile .strip-cap {
+    position: absolute; bottom: 8px; left: 8px; right: 8px;
+    color: white; font-size: 11px; font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .photo-strip .strip-tile:hover .strip-cap { opacity: 1; }
+  .photo-strip-empty {
+    padding: 60px 20px; text-align: center; color: var(--ink-2);
+    font-size: 13px; border: 2px dashed rgba(0,0,0,0.15);
+    border-radius: 14px; background: rgba(0,0,0,0.02);
+  }
+  @media (max-width: 780px) {
+    .photo-strip { grid-template-columns: repeat(3, 1fr); }
+    .photo-strip .strip-tile:nth-child(n+7) { display: none; }
+  }
+  @media (max-width: 460px) {
+    .photo-strip { grid-template-columns: repeat(2, 1fr); }
+    .photo-strip .strip-tile:nth-child(n+5) { display: none; }
+  }
+
+  /* Change cover button on hero */
+  .hero-card .cover-btn {
+    position: absolute; top: 14px; left: 14px; z-index: 3;
+    background: rgba(255,255,255,0.9); color: var(--ink); border: 0;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 12px;
+    letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
+    backdrop-filter: blur(6px); font-family: inherit;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .hero-card .cover-btn:hover { background: white; }
+  .hero-card .cover-btn { display: inline-block; }
+
+  /* Cover picker modal reuse */
+
+  /* Category pill buttons */
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .cat-pills .catp {
+    background: transparent; border: 1.5px solid rgba(0,0,0,0.15);
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    font-family: inherit; color: var(--ink);
+    transition: all 0.15s;
+  }
+  .cat-pills .catp:hover { border-color: rgba(0,0,0,0.4); }
+  .cat-pills .catp.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .cat-pills .catp-custom { border-style: dashed; }
+
+  /* Edit trip button */
+  .trip-info .actions .edit-btn { border-color: var(--ink); }
+
+  /* Create Trip modal */
+  .modal .emoji-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .modal .emoji-row button {
+    width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid rgba(0,0,0,0.12);
+    background: transparent; font-size: 20px; cursor: pointer;
+  }
+  .modal .emoji-row button.active { border-color: var(--ink); background: var(--ink); }
+  .modal .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="nav">
+    <div class="brand">SANDY</div>
+    <div class="tagline">
+      <span>Our Story, Together</span>
+      <span class="fb-status" id="fbStatus" title="Firebase connection status">
+        <span class="fb-dot"></span>
+        <span id="fbStatusText">Connecting...</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="home-view" id="homeView">
+
+    <div class="hero-card empty" id="heroCard">
+      <button class="upload-btn-float" id="quickBtn" onclick="quickUpload(event)">+ Add Photo</button>
+      <button class="cover-btn" id="coverBtn" onclick="pickCover(event)">Change cover</button>
+      <input type="file" id="coverFile" accept="image/*" style="display:none" onchange="handleCoverPick(event)">
+      <div class="placeholder">Loading your memories...</div>
+      <h1>OUR STORY<br>STARTS HERE.</h1>
+      <div class="pill-row"><span class="pill">Every moment, saved forever.</span></div>
+    </div>
+
+    <input type="file" id="quickPhoto" accept="image/*" style="display:none" onchange="handleQuickUpload(event)">
+
+    <div class="chapters-summary empty" id="statsCard">
+      <button class="cover-btn stats-cover-btn" onclick="pickChaptersCover(event)">Change cover</button>
+      <input type="file" id="chaptersFile" accept="image/*" style="display:none" onchange="handleChaptersCoverPick(event)">
+      <h2>OUR<br>CHAPTERS.</h2>
+      <div class="stat-list" id="statList">
+        <div class="stat-row" onclick="scrollToId('add')"><span class="icon">+</span> Add your first memory</div>
+      </div>
+    </div>
+
+    <div class="story-section">
+      <div class="story-row">
+        <div class="story-text">
+          <div>
+            <h2>TOGETHER<br>FROM DAY ONE.</h2>
+            <p>What started as a chance meeting turned into countless shared meals, long walks, and inside jokes that only we understand.</p>
+            <p>This little corner of the internet is our diary. Every photo, every caption, every place we've been together, kept in one place we can always come back to.</p>
+          </div>
+        </div>
+        <div class="story-photo empty" id="storyPhoto"></div>
+      </div>
+      <div class="photo-strip" id="photoStrip"></div>
+    </div>
+
+    <div class="trips-section">
+      <div class="trips-header">
+        <h2>OUR TRIPS</h2>
+        <button class="add-trip-btn" onclick="openCreateTrip()">+ New Trip</button>
+      </div>
+      <div class="trips-grid" id="tripsGrid">
+        <div class="trip-card new-trip" onclick="openCreateTrip()">
+          <div style="text-align: center;">
+            <div class="plus">+</div>
+            <div class="lbl">Create a Trip</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="add">
+      <div class="left">
+        <h2>HOW IT<br>WORKS.</h2>
+        <p class="desc">Create a Trip (a vacation, a season, or "Everyday Us") above. Then tap <strong>+ Add Photo</strong> anytime to save a memory into that trip under any category you like: food, places, moments...</p>
+        <div class="info-block">
+          <div class="label">For</div>
+          <div><strong>Sandy &amp; Arpita</strong></div>
+        </div>
+        <hr class="divider">
+        <div class="info-block">
+          <div class="label">Trips so far</div>
+          <div id="chapterCountLabel">0 trips</div>
+        </div>
+      </div>
+      <div class="right" style="display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; color: var(--ink-2);">
+          <div style="font-size: 48px; margin-bottom: 12px;">&#128248;</div>
+          <div style="font-weight: 600; margin-bottom: 6px;">Ready when you are</div>
+          <div style="font-size: 13px; max-width: 280px;">Click "+ Add Photo" at the top right of the hero card to save a memory.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal">
+      <h2>Save this memory</h2>
+      <p class="mo-sub">Tag it to a chapter and add a caption.</p>
+      <div class="preview-wrap" id="previewWrap">
+        <img class="preview" id="modalPreview" alt="">
+        <div class="drag-hint" id="dragHint">&#8597; Drag up/down to position</div>
+        <div class="focal-pos" id="focalPos">22%</div>
+        <button type="button" class="rotate-btn" onclick="rotateUploadPreview()" title="Rotate 90&deg;">&#8635;</button>
+      </div>
+
+      <div class="field-label" data-hidden-cover="1">Orientation</div>
+      <div class="orient-toggle" id="orientToggle" data-hidden-cover="1">
+        <button type="button" class="oopt active" data-o="portrait" onclick="setOrientation('portrait')">
+          <div class="oicon" style="width:16px;height:22px;"></div>
+          <div class="ot">Portrait</div>
+        </button>
+        <button type="button" class="oopt" data-o="landscape" onclick="setOrientation('landscape')">
+          <div class="oicon" style="width:24px;height:16px;"></div>
+          <div class="ot">Landscape</div>
+        </button>
+      </div>
+
+      <div class="field-label">Quality</div>
+      <div class="quality-toggle">
+        <button type="button" class="qopt active" id="qOptCompressed" onclick="setQuality('compressed')">
+          <div class="qt">Compressed</div>
+          <div class="qs" id="qSizeCompressed">recommended</div>
+        </button>
+        <button type="button" class="qopt" id="qOptHigh" onclick="setQuality('high')">
+          <div class="qt">High</div>
+          <div class="qs" id="qSizeHigh">sharper</div>
+        </button>
+        <button type="button" class="qopt" id="qOptOriginal" onclick="setQuality('original')">
+          <div class="qt">Original</div>
+          <div class="qs" id="qSizeOriginal">full quality</div>
+        </button>
+      </div>
+
+      <div class="field-label">Trip</div>
+      <select id="mTrip" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(0,0,0,0.15); font-family:inherit; font-size:14px; background:white;">
+        <option value="">-- Pick a trip --</option>
+      </select>
+      <div id="mTripHint" style="font-size:11px; color:var(--ink-2); margin-top:6px;">No trip yet? Cancel and click "+ New Trip" on the home page first.</div>
+
+      <div class="field-label">Category (inside this trip)</div>
+      <div class="cat-pills" id="catPills">
+        <button type="button" class="catp" onclick="pickCat('Food we ate')">Food we ate</button>
+        <button type="button" class="catp" onclick="pickCat('Places we roamed')">Places we roamed</button>
+        <button type="button" class="catp" onclick="pickCat('Little moments')">Little moments</button>
+        <button type="button" class="catp" onclick="pickCat('Sunsets')">Sunsets</button>
+        <button type="button" class="catp" onclick="pickCat('Us together')">Us together</button>
+        <button type="button" class="catp catp-custom" onclick="pickCat('__custom__')">+ Custom</button>
+      </div>
+      <input type="text" id="mCategory" placeholder="Type a custom category" style="display:none; margin-top: 8px;">
+
+      <div class="field-label">Caption</div>
+      <input type="text" id="mCaption" placeholder="e.g. Marina Beach sunset">
+
+      <div class="field-label" data-hidden-cover="1">Date</div>
+      <input type="date" id="mDate" data-hidden-cover="1" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(0,0,0,0.15); font-family:inherit; font-size:14px; background:white;">
+
+      <div class="field-label">Note (optional)</div>
+      <textarea id="mNote" rows="2" placeholder="How did it feel?"></textarea>
+
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="modalCancel()">Cancel</button>
+        <button class="submit" id="modalSaveBtn" onclick="modalSave()">Save Memory</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="trip-detail" id="tripDetail">
+    <button class="back-btn" onclick="goHome()">&larr; Back home</button>
+    <div class="trip-hero">
+      <div class="trip-info">
+        <h1 id="tdTitle"></h1>
+        <div class="dates" id="tdDates"></div>
+        <div class="locs" id="tdLocs"></div>
+        <div class="pill" id="tdPill"></div>
+        <div class="airplane"></div>
+        <div class="tnote" id="tdNote"></div>
+        <div class="actions">
+          <button onclick="tripAddPhoto()">+ Add photo</button>
+          <button class="edit-btn" onclick="editTrip()">Edit trip</button>
+          <button class="delete" onclick="deleteTrip()">Delete</button>
+        </div>
+      </div>
+      <div class="scrapbook" id="tdScrapbook"></div>
+    </div>
+    <div id="tdCategories"></div>
+  </div>
+
+  <!-- Create Trip Modal -->
+  <div class="modal-backdrop" id="tripModal">
+    <div class="modal">
+      <h2 id="tripModalTitle">Create a new trip</h2>
+      <p class="mo-sub">A trip is any collection: a vacation, a season, "Everyday Us".</p>
+
+      <div class="field-label">Name</div>
+      <input type="text" id="tripName" placeholder="e.g. Japan Trip, Goa Weekend, Everyday Us">
+
+      <div class="field-label">Emoji (optional)</div>
+      <div class="emoji-row" id="tripEmojiRow">
+        <button type="button" data-e="">-</button>
+        <button type="button" data-e="&#127983;">&#127983;</button>
+        <button type="button" data-e="&#127958;">&#127958;</button>
+        <button type="button" data-e="&#127774;">&#127774;</button>
+        <button type="button" data-e="&#127864;">&#127864;</button>
+        <button type="button" data-e="&#128293;">&#128293;</button>
+        <button type="button" data-e="&#127794;">&#127794;</button>
+        <button type="button" data-e="&#10024;">&#10024;</button>
+        <button type="button" data-e="&#10084;">&#10084;</button>
+      </div>
+
+      <div class="field-label">Dates (optional)</div>
+      <div class="date-row">
+        <input type="date" id="tripStart">
+        <input type="date" id="tripEnd">
+      </div>
+
+      <div class="field-label">Locations (optional)</div>
+      <input type="text" id="tripLocs" placeholder="e.g. Tokyo, Kyoto, Osaka">
+
+      <div class="field-label">Note (optional)</div>
+      <textarea id="tripNote" rows="2" placeholder="A line or two about this trip"></textarea>
+
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeCreateTrip()">Cancel</button>
+        <button class="submit" id="tripSaveBtn" onclick="saveTrip()">Create trip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lb-close" onclick="closeLightbox(event)" title="Close">&times;</button>
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <!-- Edit Photo Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal" style="max-width: 480px;">
+      <h2>Edit memory</h2>
+      <p class="mo-sub">Update the caption, date, or details.</p>
+
+      <div class="edit-preview-wrap">
+        <img class="edit-preview" id="editPreview" alt="">
+        <button type="button" class="rotate-btn" onclick="rotateEditPreview()" title="Rotate 90&deg;">&#8635;</button>
+      </div>
+
+      <div class="field-label">Caption</div>
+      <input type="text" id="eCaption" placeholder="e.g. Marina Beach sunset">
+
+      <div class="field-label">Date</div>
+      <input type="date" id="eDate" style="width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(0,0,0,0.15); font-family:inherit; font-size:14px; background:white;">
+
+      <div class="field-label">Category</div>
+      <div class="cat-pills" id="eCatPills">
+        <button type="button" class="catp" data-c="Food we ate" onclick="pickECat('Food we ate')">Food we ate</button>
+        <button type="button" class="catp" data-c="Places we roamed" onclick="pickECat('Places we roamed')">Places we roamed</button>
+        <button type="button" class="catp" data-c="Little moments" onclick="pickECat('Little moments')">Little moments</button>
+        <button type="button" class="catp" data-c="Sunsets" onclick="pickECat('Sunsets')">Sunsets</button>
+        <button type="button" class="catp" data-c="Us together" onclick="pickECat('Us together')">Us together</button>
+        <button type="button" class="catp catp-custom" onclick="pickECat('__custom__')">+ Custom</button>
+      </div>
+      <input type="text" id="eCategory" placeholder="Type a custom category" style="display:none; margin-top: 8px;">
+
+      <div class="field-label">Orientation</div>
+      <div class="orient-toggle" id="eOrientToggle">
+        <button type="button" class="oopt" data-o="portrait" onclick="setEOrientation('portrait')">
+          <div class="oicon" style="width:16px;height:22px;"></div>
+          <div class="ot">Portrait</div>
+        </button>
+        <button type="button" class="oopt" data-o="landscape" onclick="setEOrientation('landscape')">
+          <div class="oicon" style="width:24px;height:16px;"></div>
+          <div class="ot">Landscape</div>
+        </button>
+      </div>
+
+      <div class="field-label">Note (optional)</div>
+      <textarea id="eNote" rows="2" placeholder="How did it feel?"></textarea>
+
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+        <button class="submit" id="editSaveBtn" onclick="saveEditModal()">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Sandy &amp; Arpita &middot; Made with love</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+  // ==== FIREBASE SETUP ====
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, setDoc, onSnapshot, query, orderBy, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD_OtSm8PJTzbkatEa7JbkWvQIU06f51Cg",
+    authDomain: "our-memories-1052c.firebaseapp.com",
+    projectId: "our-memories-1052c",
+    storageBucket: "our-memories-1052c.firebasestorage.app",
+    messagingSenderId: "750919946551",
+    appId: "1:750919946551:web:3b4b2866e03269a32f0ab2"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ==== State ====
+  let memories = [];
+  let trips = [];
+  let currentTripId = null;
+  let settings = { heroImage: '', heroFocalY: 22, chaptersImage: '', chaptersFocalY: 22 };
+  let stripImages = [null, null, null, null, null];  // 5 slots
+  const ICON_COLORS = ['', 'blue', 'green', 'rose', 'violet'];
+
+  // ==== Toast ====
+  function toast(msg, dur = 2500) {
+    const t = document.getElementById('toast');
+    t.innerHTML = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    if (dur > 0) t._tid = setTimeout(() => t.classList.remove('show'), dur);
+  }
+  function toastLoading(msg) {
+    toast(`<span class="spinner"></span>${msg}`, 0);
+  }
+  function toastHide() { document.getElementById('toast').classList.remove('show'); }
+
+  // ==== Iterative "compress until it fits" ====
+  async function compressToFit(file, maxBytes = 950000) {
+    const steps = [
+      [1800, 0.92], [1600, 0.88], [1400, 0.82], [1200, 0.78],
+      [1000, 0.72], [900, 0.65], [800, 0.6], [700, 0.55],
+      [600, 0.5], [500, 0.45], [400, 0.4],
+    ];
+    for (const [w, q] of steps) {
+      const url = await compressToDataURL(file, w, q);
+      if (url.length <= maxBytes) return url;
+    }
+    // Last resort
+    return await compressToDataURL(file, 300, 0.35);
+  }
+
+  // ==== Image compression → returns base64 data URL ====
+  async function compressToDataURL(file, maxWidth = 1400, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        resolve(dataUrl);
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  // ==== Firebase live subscription ====
+  const q = query(collection(db, 'memories'), orderBy('createdAt', 'desc'));
+  function setStatus(state, text) {
+    const el = document.getElementById("fbStatus");
+    const txt = document.getElementById("fbStatusText");
+    el.classList.remove("connected", "error");
+    if (state === "connected") el.classList.add("connected");
+    if (state === "error") el.classList.add("error");
+    txt.textContent = text;
+  }
+
+  const tripsQ = query(collection(db, 'trips'), orderBy('createdAt', 'desc'));
+
+  function updateStatus() {
+    setStatus("connected", `Firebase live &middot; ${trips.length} trip${trips.length===1?"":"s"}, ${memories.length} memor${memories.length===1?"y":"ies"}`);
+  }
+
+  onSnapshot(q, (snap) => {
+    memories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    updateStatus();
+    renderHome();
+    if (currentTripId && document.getElementById("tripDetail").classList.contains("active")) {
+      openTrip(currentTripId);
+    }
+  }, (err) => {
+    console.error("Firestore memories error:", err);
+    setStatus("error", "Firebase error - check rules");
+    toast("Could not connect. Check Firebase rules.", 4000);
+  });
+
+  onSnapshot(tripsQ, (snap) => {
+    trips = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    updateStatus();
+    renderHome();
+    if (currentTripId && document.getElementById("tripDetail").classList.contains("active")) {
+      openTrip(currentTripId);
+    }
+  }, (err) => {
+    console.error("Firestore trips error:", err);
+  });
+
+  onSnapshot(doc(db, "settings", "hero"), (snap) => {
+    if (snap.exists()) {
+      const d = snap.data();
+      settings.heroImage = d.image || '';
+      settings.heroFocalY = d.focalY != null ? d.focalY : 22;
+    }
+    renderHome();
+  }, (err) => { console.error("Hero settings error:", err); });
+
+  onSnapshot(doc(db, "settings", "chapters"), (snap) => {
+    if (snap.exists()) {
+      const d = snap.data();
+      settings.chaptersImage = d.image || '';
+      settings.chaptersFocalY = d.focalY != null ? d.focalY : 22;
+    }
+    renderHome();
+  }, (err) => { console.error("Chapters settings error:", err); });
+
+  for (let i = 0; i < 5; i++) {
+    onSnapshot(doc(db, "settings", "strip_" + i), (snap) => {
+      stripImages[i] = snap.exists() ? snap.data() : null;
+      renderHome();
+    }, (err) => {
+      console.error("Strip " + i + " error:", err);
+    });
+  }
+
+  // ==== Upload flow (base64 → Firestore) ====
+  async function uploadPhoto(file, tripId, category, caption, note, focalY = 22, quality = "compressed", orientation = "portrait", dateStr = "") {
+    let finalUrl;
+    if (quality === "original") {
+      toastLoading("Preparing original...");
+      finalUrl = originalDataUrl || await readFileAsDataURL(file);
+      if (finalUrl.length > FIRESTORE_DOC_LIMIT) {
+        throw new Error("Original is too large for Firestore (>1MB). Please pick High or Compressed.");
+      }
+    } else if (quality === "high") {
+      toastLoading("Preparing high-quality...");
+      finalUrl = highQualityDataUrl || await compressToDataURL(file, 1800, 0.92);
+      if (finalUrl.length > FIRESTORE_DOC_LIMIT) {
+        finalUrl = await compressToDataURL(file, 1600, 0.88);
+      }
+      if (finalUrl.length > FIRESTORE_DOC_LIMIT) {
+        finalUrl = await compressToDataURL(file, 1400, 0.85);
+      }
+      if (finalUrl.length > FIRESTORE_DOC_LIMIT) {
+        throw new Error("Photo too large for High Quality. Please pick Compressed.");
+      }
+    } else {
+      toastLoading("Compressing photo...");
+      finalUrl = compressedDataUrl || await compressToDataURL(file);
+      if (finalUrl.length > FIRESTORE_DOC_LIMIT) {
+        toastLoading("Compressing more...");
+        finalUrl = await compressToDataURL(file, 1000, 0.7);
+        if (finalUrl.length > FIRESTORE_DOC_LIMIT) throw new Error("Photo too large even after compression. Try a smaller image.");
+      }
+    }
+    await saveDoc(finalUrl, tripId, category, caption, note, focalY, orientation, dateStr);
+    toast("&#10003; Memory saved");
+  }
+  async function saveDoc(dataUrl, tripId, category, caption, note, focalY = 22, orientation = "portrait", dateStr = "") {
+    toastLoading("Saving to Firebase...");
+    let displayDate;
+    let sortDate;
+    if (dateStr) {
+      // dateStr = "yyyy-mm-dd"
+      const [y, mo, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, mo - 1, d);
+      displayDate = dt.toLocaleDateString("en-US", { day:"numeric", month:"short", year:"numeric" });
+      sortDate = dateStr;
+    } else {
+      const now = new Date();
+      displayDate = now.toLocaleDateString("en-US", { day:"numeric", month:"short", year:"numeric" });
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      sortDate = now.toISOString().slice(0,10);
+    }
+    await addDoc(collection(db, "memories"), {
+      image: dataUrl,
+      tripId: tripId || null,
+      category: category || "Uncategorized",
+      album: category || "Uncategorized",
+      caption: caption || "Untitled",
+      note: note || "",
+      focalY: Math.round(focalY),
+      orientation: orientation || "portrait",
+      date: displayDate,
+      dateISO: sortDate,
+      createdAt: serverTimestamp()
+    });
+  }
+
+  // Quick upload
+  window.quickUpload = (e) => {
+    if (e) e.stopPropagation();
+    document.getElementById('quickPhoto').click();
+  };
+  // Modal-based quick upload with draggable focal point
+  let pendingFile = null;
+  let qualityChoice = "compressed";  // 'compressed' | 'original'
+  let originalDataUrl = null;         // cached full-quality base64
+  let compressedDataUrl = null;       // cached compressed base64
+  let highQualityDataUrl = null;      // cached high-quality base64 (1800px @ 0.92)
+  const FIRESTORE_DOC_LIMIT = 950000; // ~950KB cap (Firestore doc = 1MB), less headroom = better quality
+
+  function fmtBytes(n) {
+    if (!n) return "-";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  window.pickStripSlot = (idx, e) => {
+    if (e) e.stopPropagation();
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = async (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      window._coverMode = 'strip_' + idx;
+      const existing = stripImages[idx];
+      await _openCoverModal(file, existing?.focalY ?? 22, 'Set strip photo #' + (idx+1), 'Save photo');
+    };
+    inp.click();
+  };
+
+  window.deleteStripSlot = async (idx, e) => {
+    if (e) e.stopPropagation();
+    if (!confirm('Remove this photo from the strip?')) return;
+    try {
+      toastLoading('Removing...');
+      await deleteDoc(doc(db, "settings", "strip_" + idx));
+      toast("&#10003; Removed");
+    } catch (err) {
+      toast("Delete failed: " + err.message, 4000);
+    }
+  };
+
+  window.pickTripCover = (tripId) => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.style.display = 'none';
+    inp.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const trip = trips.find(t => t.id === tripId);
+      const initFocal = (trip && trip.coverFocalY != null) ? trip.coverFocalY : 22;
+      window._coverMode = 'trip_' + tripId;
+      await _openCoverModal(file, initFocal, 'Cover for ' + (trip ? trip.name : 'trip'), 'Save trip cover');
+    };
+    document.body.appendChild(inp);
+    inp.click();
+  };
+  window.pickChaptersCover = (e) => {
+    if (e) e.stopPropagation();
+    document.getElementById('chaptersFile').click();
+  };
+
+  window.handleChaptersCoverPick = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    window._coverMode = 'chapters';
+    await _openCoverModal(file, settings.chaptersFocalY ?? 22, 'Change chapters cover', 'Save chapters cover');
+  };
+
+  window.pickCover = (e) => {
+    if (e) e.stopPropagation();
+    document.getElementById('coverFile').click();
+  };
+
+  window.handleCoverPick = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = '';
+    window._coverMode = 'hero';
+    await _openCoverModal(file, settings.heroFocalY ?? 22, 'Change cover photo', 'Save as cover');
+    return;
+  };
+
+  async function _openCoverModal(file, initialFocal, titleText, saveText) {
+    pendingFile = file;
+    originalDataUrl = null; compressedDataUrl = null; highQualityDataUrl = null;
+    // Preview
+    const previewUrl = await readFileAsDataURL(file);
+    document.getElementById("modalPreview").src = previewUrl;
+    setFocal(initialFocal);
+    document.getElementById("dragHint")?.classList.remove("hidden");
+    setQuality("compressed");
+    document.getElementById("qSizeCompressed").textContent = "computing...";
+    document.getElementById("qSizeHigh").textContent = "computing...";
+    document.getElementById("qSizeOriginal").textContent = "computing...";
+    document.getElementById("qOptHigh").classList.remove("disabled");
+    document.getElementById("qOptOriginal").classList.remove("disabled");
+    // Hide trip/category fields in cover mode
+    document.querySelectorAll('#uploadModal .modal .field-label, #uploadModal #mTrip, #uploadModal #catPills, #uploadModal #mCategory, #uploadModal #mCaption, #uploadModal #mNote, #uploadModal #mTripHint').forEach(el => {
+      if (el.matches('.field-label')) {
+        const txt = (el.textContent || '').trim();
+        if (['Trip', 'Category (inside this trip)', 'Caption', 'Note (optional)'].includes(txt)) {
+          el.dataset.hiddenCover = '1';
+          el.style.display = 'none';
+        }
+      } else {
+        el.dataset.hiddenCover = '1';
+        el.style.display = 'none';
+      }
+    });
+    // Change modal title
+    document.querySelector('#uploadModal .modal h2').textContent = titleText;
+    document.querySelector('#uploadModal .modal .mo-sub').textContent = 'Pick a photo and position it. This will be your permanent cover.';
+    document.getElementById('modalSaveBtn').textContent = saveText;
+    document.getElementById("uploadModal").classList.add("active");
+    initDrag();
+
+    // Compute sizes
+    (async () => {
+      try {
+        originalDataUrl = previewUrl;
+        compressedDataUrl = await compressToDataURL(file);
+        if (compressedDataUrl.length > FIRESTORE_DOC_LIMIT) compressedDataUrl = await compressToDataURL(file, 1000, 0.7);
+        highQualityDataUrl = await compressToDataURL(file, 1800, 0.92);
+        if (highQualityDataUrl.length > FIRESTORE_DOC_LIMIT) highQualityDataUrl = await compressToDataURL(file, 1600, 0.88);
+        if (highQualityDataUrl.length > FIRESTORE_DOC_LIMIT) highQualityDataUrl = await compressToDataURL(file, 1400, 0.85);
+        const oSize = originalDataUrl.length, cSize = compressedDataUrl.length, hSize = highQualityDataUrl.length;
+        document.getElementById("qSizeCompressed").textContent = "~" + fmtBytes(cSize) + " (recommended)";
+        if (hSize > FIRESTORE_DOC_LIMIT) {
+          document.getElementById("qSizeHigh").textContent = fmtBytes(hSize) + " - too large";
+          document.getElementById("qOptHigh").classList.add("disabled");
+          if (qualityChoice === "high") setQuality("compressed");
+        } else {
+          document.getElementById("qSizeHigh").textContent = "~" + fmtBytes(hSize) + " (sharper)";
+        }
+        if (oSize > FIRESTORE_DOC_LIMIT) {
+          document.getElementById("qSizeOriginal").textContent = fmtBytes(oSize) + " - too large";
+          document.getElementById("qOptOriginal").classList.add("disabled");
+          if (qualityChoice === "original") setQuality(hSize <= FIRESTORE_DOC_LIMIT ? "high" : "compressed");
+        } else {
+          document.getElementById("qSizeOriginal").textContent = fmtBytes(oSize) + " (full quality)";
+        }
+      } catch (err) { console.error(err); }
+    })();
+  }
+
+  async function saveCover() {
+    let finalUrl;
+    if (qualityChoice === "original") finalUrl = originalDataUrl;
+    else if (qualityChoice === "high") finalUrl = highQualityDataUrl;
+    else finalUrl = compressedDataUrl;
+    // Force-fit: if still too big, aggressively re-compress
+    if (!finalUrl || finalUrl.length > FIRESTORE_DOC_LIMIT) {
+      toastLoading("Compressing more to fit...");
+      finalUrl = await compressToFit(pendingFile, FIRESTORE_DOC_LIMIT);
+    }
+    toastLoading("Saving cover...");
+    if (window._coverMode && window._coverMode.startsWith('strip_')) {
+      // Strip slot save
+      const idx = window._coverMode.slice(6);
+      await setDoc(doc(db, "settings", "strip_" + idx), {
+        image: finalUrl,
+        focalY: Math.round(currentFocalY),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } else if (window._coverMode && window._coverMode.startsWith('trip_')) {
+      // Trip cover save
+      const tid = window._coverMode.slice(5);
+      await updateDoc(doc(db, "trips", tid), {
+        coverImage: finalUrl,
+        coverFocalY: Math.round(currentFocalY)
+      });
+    } else {
+      if (window._coverMode === 'chapters') {
+        await setDoc(doc(db, "settings", "chapters"), {
+          image: finalUrl,
+          focalY: Math.round(currentFocalY),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } else {
+        await setDoc(doc(db, "settings", "hero"), {
+          image: finalUrl,
+          focalY: Math.round(currentFocalY),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      }
+    }
+    toast("&#10003; Cover saved");
+  }
+
+  window.pickCat = (label) => {
+    document.querySelectorAll('#catPills .catp').forEach(b => b.classList.remove('active'));
+    const btns = [...document.querySelectorAll('#catPills .catp')];
+    const target = btns.find(b => (b.textContent || '').trim() === label) || btns.find(b => b.classList.contains('catp-custom'));
+    const input = document.getElementById("mCategory");
+    if (label === '__custom__') {
+      const customBtn = btns.find(b => b.classList.contains('catp-custom'));
+      customBtn.classList.add('active');
+      input.style.display = 'block';
+      setTimeout(() => input.focus(), 0);
+    } else {
+      target?.classList.add('active');
+      input.style.display = 'none';
+      input.value = label;  // stash the picked label
+    }
+    input.dataset.chosen = label === '__custom__' ? '' : label;
+  };
+
+  window.setQuality = (choice) => {
+    const oOrig = document.getElementById("qOptOriginal");
+    const oHigh = document.getElementById("qOptHigh");
+    if (choice === "original" && oOrig.classList.contains("disabled")) return;
+    if (choice === "high" && oHigh.classList.contains("disabled")) return;
+    qualityChoice = choice;
+    document.getElementById("qOptCompressed").classList.toggle("active", choice === "compressed");
+    oHigh.classList.toggle("active", choice === "high");
+    oOrig.classList.toggle("active", choice === "original");
+  };
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = (ev) => resolve(ev.target.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  let currentFocalY = 22;  // 0-100, defaults to 22% (top of image)
+
+  function setFocal(y) {
+    currentFocalY = Math.max(0, Math.min(100, y));
+    const img = document.getElementById("modalPreview");
+    if (img) img.style.objectPosition = `center ${currentFocalY}%`;
+    const label = document.getElementById("focalPos");
+    if (label) label.textContent = Math.round(currentFocalY) + "%";
+  }
+
+  // Drag on preview
+  function initDrag() {
+    const wrap = document.getElementById("previewWrap");
+    if (!wrap || wrap._dragBound) return;
+    wrap._dragBound = true;
+    let dragging = false, startY = 0, startPos = 22;
+
+    const onDown = (clientY) => {
+      dragging = true; startY = clientY; startPos = currentFocalY;
+      document.getElementById("dragHint")?.classList.add("hidden");
+    };
+    const onMove = (clientY) => {
+      if (!dragging) return;
+      const h = wrap.offsetHeight;
+      const dy = clientY - startY;
+      const delta = (dy / h) * -100;  // drag down = show lower part
+      setFocal(startPos + delta);
+    };
+    const onUp = () => { dragging = false; };
+
+    wrap.addEventListener("mousedown", (e) => { e.preventDefault(); onDown(e.clientY); });
+    document.addEventListener("mousemove", (e) => onMove(e.clientY));
+    document.addEventListener("mouseup", onUp);
+    wrap.addEventListener("touchstart", (e) => { e.preventDefault(); onDown(e.touches[0].clientY); }, { passive: false });
+    document.addEventListener("touchmove", (e) => { if (dragging) { e.preventDefault(); onMove(e.touches[0].clientY); } }, { passive: false });
+    document.addEventListener("touchend", onUp);
+  }
+
+  window._uploadRotation = 0;   // 0/90/180/270
+  window._editRotation = 0;
+
+  function _applyPreviewRotation(imgEl, deg) {
+    // Rotate preview visually. Since container has aspect-ratio 16/10, on 90/270 the image is cropped.
+    // We use transform + scale to keep it inside the box.
+    if (deg % 180 === 0) {
+      imgEl.style.transform = 'rotate(' + deg + 'deg)';
+    } else {
+      // Fit rotated image: swap aspect
+      imgEl.style.transform = 'rotate(' + deg + 'deg)';
+    }
+  }
+
+  window.rotateUploadPreview = () => {
+    window._uploadRotation = (window._uploadRotation + 90) % 360;
+    _applyPreviewRotation(document.getElementById('modalPreview'), window._uploadRotation);
+  };
+
+  window.rotateEditPreview = () => {
+    window._editRotation = (window._editRotation + 90) % 360;
+    _applyPreviewRotation(document.getElementById('editPreview'), window._editRotation);
+  };
+
+  // Given a File OR dataURL and rotation degrees, returns a new dataURL for the rotated image.
+  async function rotateImageDataUrl(src, deg) {
+    if (!deg || deg % 360 === 0) {
+      if (typeof src === 'string') return src;
+      return await readFileAsDataURL(src);
+    }
+    const dataUrl = typeof src === 'string' ? src : await readFileAsDataURL(src);
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const swap = deg % 180 !== 0;
+        canvas.width = swap ? img.naturalHeight : img.naturalWidth;
+        canvas.height = swap ? img.naturalWidth : img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.translate(canvas.width/2, canvas.height/2);
+        ctx.rotate(deg * Math.PI / 180);
+        ctx.drawImage(img, -img.naturalWidth/2, -img.naturalHeight/2);
+        resolve(canvas.toDataURL('image/jpeg', 0.95));
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  // Convert dataURL to File (for compressToDataURL upstream)
+  function dataUrlToFile(dataUrl, name) {
+    const [meta, b64] = dataUrl.split(',');
+    const mime = meta.match(/data:([^;]+)/)[1];
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new File([u8], name, { type: mime });
+  }
+
+  window._orientation = 'portrait';
+  window.setOrientation = (o) => {
+    window._orientation = o;
+    document.querySelectorAll('#orientToggle .oopt').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-o') === o);
+    });
+    const wrap = document.getElementById('previewWrap');
+    wrap.classList.remove('pw-portrait', 'pw-landscape');
+    wrap.classList.add('pw-' + o);
+  };
+
+  window.handleQuickUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    pendingFile = file;
+    originalDataUrl = null;
+    compressedDataUrl = null;
+    highQualityDataUrl = null;
+    document.getElementById("mCaption").value = "";
+    document.getElementById("mNote").value = "";
+    // Default date = today (yyyy-mm-dd)
+    const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    document.getElementById("mDate").value = today.toISOString().slice(0,10);
+    // Reset category pill state
+    document.querySelectorAll('#catPills .catp').forEach(b => b.classList.remove('active'));
+    document.getElementById("mCategory").style.display = 'none';
+    document.getElementById("mCategory").value = "";
+    const preset = window._presetCategory || "";
+    window._presetCategory = null;
+    if (preset) {
+      // Try to match a known pill
+      const knownPills = ['Food we ate','Places we roamed','Little moments','Sunsets','Us together'];
+      if (knownPills.includes(preset)) {
+        pickCat(preset);
+      } else {
+        pickCat('__custom__');
+        document.getElementById("mCategory").value = preset;
+      }
+    }
+
+    const trSel = document.getElementById("mTrip");
+    trSel.innerHTML = '<option value="">-- Pick a trip --</option>' +
+      trips.map(t => `<option value="${t.id}">${(t.emoji||"")} ${escapeHtml(t.name)}</option>`).join('');
+    if (currentTripId) trSel.value = currentTripId;
+    setFocal(22);
+    setOrientation('portrait');
+    document.getElementById("dragHint")?.classList.remove("hidden");
+
+    // Reset rotation
+    window._uploadRotation = 0;
+    document.getElementById("modalPreview").style.transform = 'rotate(0deg)';
+    // Preview immediately (uses original data URL)
+    const previewUrl = await readFileAsDataURL(file);
+    document.getElementById("modalPreview").src = previewUrl;
+
+    // Reset quality toggle to Compressed by default
+    setQuality("compressed");
+    document.getElementById("qSizeCompressed").textContent = "computing...";
+    document.getElementById("qSizeHigh").textContent = "computing...";
+    document.getElementById("qSizeOriginal").textContent = "computing...";
+    document.getElementById("qOptHigh").classList.remove("disabled");
+    document.getElementById("qOptOriginal").classList.remove("disabled");
+
+    document.getElementById("uploadModal").classList.add("active");
+    initDrag();
+    e.target.value = "";
+
+    // Compute both sizes in parallel, update pill labels
+    (async () => {
+      try {
+        originalDataUrl = previewUrl;  // already a data URL
+        compressedDataUrl = await compressToDataURL(file);
+        if (compressedDataUrl.length > FIRESTORE_DOC_LIMIT) {
+          compressedDataUrl = await compressToDataURL(file, 1000, 0.7);
+        }
+        // High quality: 1800px @ 0.92; retry smaller if too large
+        highQualityDataUrl = await compressToDataURL(file, 1800, 0.92);
+        if (highQualityDataUrl.length > FIRESTORE_DOC_LIMIT) {
+          highQualityDataUrl = await compressToDataURL(file, 1600, 0.88);
+        }
+        if (highQualityDataUrl.length > FIRESTORE_DOC_LIMIT) {
+          highQualityDataUrl = await compressToDataURL(file, 1400, 0.85);
+        }
+        const oSize = originalDataUrl.length;
+        const cSize = compressedDataUrl.length;
+        const hSize = highQualityDataUrl.length;
+        document.getElementById("qSizeCompressed").textContent = "~" + fmtBytes(cSize) + " (recommended)";
+        if (hSize > FIRESTORE_DOC_LIMIT) {
+          document.getElementById("qSizeHigh").textContent = fmtBytes(hSize) + " - too large";
+          document.getElementById("qOptHigh").classList.add("disabled");
+          if (qualityChoice === "high") setQuality("compressed");
+        } else {
+          document.getElementById("qSizeHigh").textContent = "~" + fmtBytes(hSize) + " (sharper)";
+        }
+        const oLabel = fmtBytes(oSize);
+        if (oSize > FIRESTORE_DOC_LIMIT) {
+          document.getElementById("qSizeOriginal").textContent = oLabel + " - too large";
+          document.getElementById("qOptOriginal").classList.add("disabled");
+          if (qualityChoice === "original") setQuality(hSize <= FIRESTORE_DOC_LIMIT ? "high" : "compressed");
+        } else {
+          document.getElementById("qSizeOriginal").textContent = oLabel + " (full quality)";
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("qSizeCompressed").textContent = "error";
+      }
+    })();
+  };
+
+  window.modalCancel = () => {
+    pendingFile = null;
+    // Restore fields hidden during cover mode
+    if (window._coverMode) {
+      document.querySelectorAll('#uploadModal [data-hidden-cover="1"], #uploadModal .field-label[data-hidden-cover="1"]').forEach(el => {
+        el.style.display = '';
+        delete el.dataset.hiddenCover;
+      });
+      document.querySelector('#uploadModal .modal h2').textContent = 'Save this memory';
+      document.querySelector('#uploadModal .modal .mo-sub').textContent = 'Tag it to a chapter and add a caption.';
+      document.getElementById('modalSaveBtn').textContent = 'Save Memory';
+      window._coverMode = false;
+    }
+    document.getElementById("uploadModal").classList.remove("active");
+  };
+
+  window.modalSave = async () => {
+    if (!pendingFile) return modalCancel();
+    if (window._coverMode) {
+      const btn = document.getElementById("modalSaveBtn");
+      const originalText = btn.textContent;
+      try {
+        btn.disabled = true; btn.textContent = "Saving...";
+        await saveCover();
+        pendingFile = null;
+        modalCancel();
+      } catch (err) {
+        console.error("Cover save error:", err);
+        toast("Save failed: " + (err.message || err.code || 'Unknown error'), 5000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+      return;
+    }
+    const tripId = document.getElementById("mTrip").value;
+    if (!tripId) {
+      toast("Please pick a trip first (or cancel and create one)", 3500);
+      return;
+    }
+    const catInput = document.getElementById("mCategory");
+    const catFromCustom = catInput.style.display !== 'none' ? catInput.value.trim() : '';
+    const category = catFromCustom || catInput.dataset.chosen || "Little moments";
+    const caption = document.getElementById("mCaption").value.trim();
+    const note = document.getElementById("mNote").value.trim();
+    const dateVal = document.getElementById("mDate").value; // yyyy-mm-dd
+    const btn = document.getElementById("modalSaveBtn");
+    try {
+      btn.disabled = true; btn.textContent = "Saving...";
+      let fileToSave = pendingFile;
+      if (window._uploadRotation && window._uploadRotation % 360 !== 0) {
+        const rotatedUrl = await rotateImageDataUrl(pendingFile, window._uploadRotation);
+        fileToSave = dataUrlToFile(rotatedUrl, pendingFile.name || 'rotated.jpg');
+      }
+      await uploadPhoto(fileToSave, tripId, category, caption, note, currentFocalY, qualityChoice, window._orientation || 'portrait', dateVal);
+      pendingFile = null;
+      document.getElementById("uploadModal").classList.remove("active");
+    } catch (err) {
+      console.error(err);
+      toast("Upload failed: " + err.message, 4000);
+    } finally {
+      btn.disabled = false; btn.textContent = "Save Memory";
+    }
+  };
+
+  document.getElementById("uploadModal").addEventListener("click", (e) => {
+    if (e.target.id === "uploadModal") modalCancel();
+  });
+
+  window._editingPhotoId = null;
+  window._eOrientation = 'portrait';
+  window._eCategory = 'Little moments';
+
+  window.pickECat = (label) => {
+    const btns = document.querySelectorAll('#eCatPills .catp');
+    btns.forEach(b => b.classList.remove('active'));
+    const input = document.getElementById("eCategory");
+    if (label === '__custom__') {
+      const cb = [...btns].find(b => b.classList.contains('catp-custom'));
+      cb.classList.add('active');
+      input.style.display = 'block';
+      input.focus();
+      window._eCategory = '__custom__';
+    } else {
+      const target = [...btns].find(b => b.getAttribute('data-c') === label);
+      if (target) target.classList.add('active');
+      input.style.display = 'none';
+      input.value = '';
+      window._eCategory = label;
+    }
+  };
+
+  window.setEOrientation = (o) => {
+    window._eOrientation = o;
+    document.querySelectorAll('#eOrientToggle .oopt').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-o') === o);
+    });
+  };
+
+  window.openLightbox = (id) => {
+    const m = memories.find(x => x.id === id);
+    if (!m) return;
+    document.getElementById("lbImg").src = m.image;
+    document.getElementById("lbCaption").textContent = (m.caption || 'Untitled') + (m.date ? '  ·  ' + m.date : '');
+    document.getElementById("lightbox").classList.add("active");
+    document.body.style.overflow = "hidden";
+  };
+
+  window.closeLightbox = (e) => {
+    if (e && e.target && e.target.classList.contains('lb-img')) return;
+    document.getElementById("lightbox").classList.remove("active");
+    document.body.style.overflow = "";
+  };
+
+  // ESC closes lightbox
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  window.editPhoto = (id) => {
+    const m = memories.find(x => x.id === id);
+    if (!m) return;
+    window._editingPhotoId = id;
+    window._editRotation = 0;
+    document.getElementById("editPreview").src = m.image || '';
+    document.getElementById("editPreview").style.transform = 'rotate(0deg)';
+    document.getElementById("eCaption").value = m.caption || '';
+    document.getElementById("eNote").value = m.note || '';
+    // Date
+    let iso = m.dateISO || '';
+    if (!iso && m.date) {
+      // Try to parse legacy display date
+      const parsed = new Date(m.date);
+      if (!isNaN(parsed)) {
+        parsed.setMinutes(parsed.getMinutes() - parsed.getTimezoneOffset());
+        iso = parsed.toISOString().slice(0,10);
+      }
+    }
+    document.getElementById("eDate").value = iso;
+    // Category
+    const knownCats = ['Food we ate','Places we roamed','Little moments','Sunsets','Us together'];
+    if (knownCats.includes(m.category)) {
+      pickECat(m.category);
+    } else {
+      pickECat('__custom__');
+      document.getElementById("eCategory").value = m.category || '';
+    }
+    // Orientation
+    setEOrientation(m.orientation === 'landscape' ? 'landscape' : 'portrait');
+    document.getElementById("editModal").classList.add("active");
+  };
+
+  window.closeEditModal = () => {
+    document.getElementById("editModal").classList.remove("active");
+    window._editingPhotoId = null;
+  };
+
+  window.saveEditModal = async () => {
+    if (!window._editingPhotoId) return;
+    const cap = document.getElementById("eCaption").value.trim();
+    const note = document.getElementById("eNote").value.trim();
+    const dateVal = document.getElementById("eDate").value;
+    const catInput = document.getElementById("eCategory");
+    const catFromCustom = catInput.style.display !== 'none' ? catInput.value.trim() : '';
+    const category = catFromCustom || (window._eCategory !== '__custom__' ? window._eCategory : 'Little moments');
+    const orientation = window._eOrientation || 'portrait';
+    const payload = {
+      caption: cap || 'Untitled',
+      note,
+      category,
+      album: category,
+      orientation
+    };
+    if (dateVal && /^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+      const [y, mo, d] = dateVal.split('-').map(Number);
+      const dt = new Date(y, mo - 1, d);
+      payload.dateISO = dateVal;
+      payload.date = dt.toLocaleDateString("en-US", { day:"numeric", month:"short", year:"numeric" });
+    }
+    const btn = document.getElementById("editSaveBtn");
+    try {
+      btn.disabled = true; btn.textContent = "Saving...";
+      // Apply rotation to the stored image if user rotated
+      if (window._editRotation && window._editRotation % 360 !== 0) {
+        const currentImg = document.getElementById("editPreview").src;
+        let rotated = await rotateImageDataUrl(currentImg, window._editRotation);
+        // Ensure it fits under Firestore limit
+        if (rotated.length > FIRESTORE_DOC_LIMIT) {
+          const tmpFile = dataUrlToFile(rotated, 'rotated.jpg');
+          rotated = await compressToFit(tmpFile, FIRESTORE_DOC_LIMIT);
+        }
+        payload.image = rotated;
+      }
+      await updateDoc(doc(db, "memories", window._editingPhotoId), payload);
+      toast("&#10003; Updated");
+      closeEditModal();
+    } catch (err) {
+      console.error(err);
+      toast("Update failed: " + err.message, 4000);
+    } finally {
+      btn.disabled = false; btn.textContent = "Save changes";
+    }
+  };
+
+  document.getElementById("editModal").addEventListener("click", (e) => {
+    if (e.target.id === "editModal") closeEditModal();
+  });
+
+  window.deletePhoto = async (memId) => {
+    if (!confirm('Delete this memory?')) return;
+    try {
+      toastLoading("Deleting...");
+      await deleteDoc(doc(db, "memories", memId));
+      toast("&#10003; Deleted");
+    } catch (err) {
+      toast('Delete failed: ' + err.message, 4000);
+    }
+  };
+
+  window.openTrip = (tripId) => {
+    const trip = trips.find(t => t.id === tripId);
+    if (!trip) { toast("Trip not found"); return; }
+    currentTripId = tripId;
+
+    document.getElementById('tdTitle').innerHTML = escapeHtml(trip.name) + (trip.emoji ? ' <span>' + trip.emoji + '</span>' : '');
+
+    const dateStr = (trip.startDate && trip.endDate)
+      ? formatDate(trip.startDate) + ' - ' + formatDate(trip.endDate)
+      : (trip.startDate ? formatDate(trip.startDate) : '');
+    document.getElementById('tdDates').textContent = dateStr;
+    document.getElementById('tdDates').style.display = dateStr ? 'block' : 'none';
+
+    document.getElementById('tdLocs').textContent = trip.locations || '';
+    document.getElementById('tdLocs').style.display = trip.locations ? 'block' : 'none';
+
+    const photos = memories.filter(m => m.tripId === tripId);
+    const cats = {};
+    photos.forEach(m => { const c = m.category || 'Little moments'; (cats[c] = cats[c] || []).push(m); });
+    const catNames = Object.keys(cats);
+
+    document.getElementById('tdPill').innerHTML = '&#128247; ' + photos.length + ' Photo' + (photos.length===1?'':'s') + ' &middot; ' + catNames.length + ' categor' + (catNames.length===1?'y':'ies');
+
+    document.getElementById('tdNote').textContent = trip.note || '';
+
+    const sb = document.getElementById('tdScrapbook');
+    const positions = [
+      {t: 20, l: 30,  w: 200, h: 240, r: -6},
+      {t: 0,  l: 240, w: 240, h: 200, r: 3},
+      {t: 220,l: 20,  w: 220, h: 210, r: 2},
+      {t: 200,l: 260, w: 200, h: 260, r: -4},
+      {t: 40, l: 500, w: 220, h: 300, r: 5},
+      {t: 340,l: 470, w: 240, h: 200, r: -3},
+    ];
+    const sample = photos.slice(0, 6);
+    if (sample.length === 0) {
+      sb.innerHTML = '<div style="padding: 40px; color: var(--ink-2); font-style: italic;">No photos yet. Click "+ Add photo to this trip" below.</div>';
+    } else {
+      sb.innerHTML = sample.map((m, i) => {
+        const pp = positions[i];
+        return '<div class="polaroid" style="top:' + pp.t + 'px; left:' + pp.l + 'px; width:' + pp.w + 'px; height:' + pp.h + 'px; transform:rotate(' + pp.r + 'deg);">' +
+          '<img src="' + m.image + '" alt="" loading="lazy" style="object-position: center ' + (m.focalY ?? 22) + '%">' +
+          (m.caption ? '<div class="pcap">' + escapeHtml(m.caption) + '</div>' : '') +
+          '</div>';
+      }).join('');
+    }
+
+    const catContainer = document.getElementById('tdCategories');
+    if (catNames.length === 0) {
+      catContainer.innerHTML = '<div style="text-align:center; color:var(--ink-2); padding:40px;">No memories in this trip yet. Add one above!</div>';
+    } else {
+      catContainer.innerHTML = catNames.map(cn => {
+        const list = cats[cn];
+        const gridHtml = list.map(m => {
+          const catKey = (m.category || '').toLowerCase();
+          let iconClass = 'custom', glyph = '&#128247;';
+          if (catKey.includes('food'))                                 { iconClass = 'food';    glyph = '&#127860;'; }
+          else if (catKey.includes('place') || catKey.includes('roam')) { iconClass = 'places';  glyph = '&#127968;'; }
+          else if (catKey.includes('moment'))                          { iconClass = 'moments'; glyph = '&#10084;'; }
+          else if (catKey.includes('sunset'))                          { iconClass = 'sunsets'; glyph = '&#127774;'; }
+          else if (catKey.includes('us') || catKey.includes('together')) { iconClass = 'us';     glyph = '&#128107;'; }
+          let niceDate = escapeHtml(m.date || '');
+          if (m.dateISO) {
+            const [y, mo, d] = m.dateISO.split('-').map(Number);
+            const dt = new Date(y, mo - 1, d);
+            niceDate = dt.toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+          }
+          const capEsc = (m.caption || '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+          return '<div class="cat-card' + (m.orientation === 'landscape' ? ' landscape' : '') + '">' +
+            '<img src="' + m.image + '" alt="" loading="lazy" style="object-position: center ' + (m.focalY ?? 22) + '%" onclick="openLightbox(\'' + m.id + '\')">' +
+            '<div class="cc-info">' +
+              '<div class="cc-head">' +
+                '<div class="cc-icon ' + iconClass + '">' + glyph + '</div>' +
+                '<div class="cc-text">' +
+                  '<div class="cc-title">' + escapeHtml(m.caption || 'Untitled') + '</div>' +
+                  (m.note ? '<div class="cc-sub">' + escapeHtml(m.note) + '</div>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="cc-date-row">' +
+                '<span class="cc-cal">&#128197;</span>' +
+                '<span class="cc-date">' + niceDate + '</span>' +
+              '</div>' +
+              '<div class="cc-actions">' +
+                '<button class="cc-edit" onclick="editPhoto(\'' + m.id + '\')">Edit</button>' +
+                '<button class="cc-del" onclick="deletePhoto(\'' + m.id + '\')" title="Delete">&times;</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        return '<div class="cat-section">' +
+          '<div class="cat-head">' +
+            '<h2>' + escapeHtml(cn) + ' <span class="cnt">' + list.length + ' photo' + (list.length===1?'':'s') + '</span></h2>' +
+            '<button class="add" onclick="tripAddPhoto(\'' + cn.replace(/'/g, "\\'") + '\')">+ Add photo</button>' +
+          '</div>' +
+          '<div class="cat-grid">' + gridHtml + '</div>' +
+          '</div>';
+      }).join('');
+    }
+
+    document.getElementById('homeView').classList.add('hidden');
+    document.getElementById('tripDetail').classList.add('active');
+    window.scrollTo({ top: 0 });
+  };
+
+  window.goHome = () => {
+    currentTripId = null;
+    document.getElementById('homeView').classList.remove('hidden');
+    document.getElementById('tripDetail').classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.tripAddPhoto = (presetCategory) => {
+    if (typeof presetCategory === 'string') window._presetCategory = presetCategory;
+    document.getElementById('quickPhoto').click();
+  };
+
+  window.openCreateTrip = () => {
+    window._editingTripId = null;
+    document.getElementById('tripModalTitle').textContent = 'Create a new trip';
+    document.getElementById('tripSaveBtn').textContent = 'Create trip';
+    document.getElementById('tripName').value = '';
+    document.getElementById('tripStart').value = '';
+    document.getElementById('tripEnd').value = '';
+    document.getElementById('tripLocs').value = '';
+    document.getElementById('tripNote').value = '';
+    document.querySelectorAll('#tripEmojiRow button').forEach(b => b.classList.remove('active'));
+    document.querySelector('#tripEmojiRow button[data-e=""]').classList.add('active');
+    window._selectedEmoji = '';
+    document.getElementById('tripModal').classList.add('active');
+  };
+  window.closeCreateTrip = () => document.getElementById('tripModal').classList.remove('active');
+
+  window.saveTrip = async () => {
+    const name = document.getElementById('tripName').value.trim();
+    if (!name) { toast("Please give this trip a name"); return; }
+    const btn = document.getElementById('tripSaveBtn');
+    const isEdit = !!window._editingTripId;
+    const payload = {
+      name,
+      emoji: window._selectedEmoji || '',
+      startDate: document.getElementById('tripStart').value || '',
+      endDate: document.getElementById('tripEnd').value || '',
+      locations: document.getElementById('tripLocs').value.trim(),
+      note: document.getElementById('tripNote').value.trim(),
+    };
+    try {
+      btn.disabled = true; btn.textContent = isEdit ? "Saving..." : "Creating...";
+      let openId;
+      if (isEdit) {
+        await updateDoc(doc(db, "trips", window._editingTripId), payload);
+        openId = window._editingTripId;
+        toast("&#10003; Trip updated");
+      } else {
+        payload.createdAt = serverTimestamp();
+        const docRef = await addDoc(collection(db, "trips"), payload);
+        openId = docRef.id;
+        toast("&#10003; Trip created");
+      }
+      window._editingTripId = null;
+      closeCreateTrip();
+      setTimeout(() => openTrip(openId), 300);
+    } catch (err) {
+      console.error(err);
+      toast("Failed: " + err.message, 4000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = isEdit ? "Save changes" : "Create trip";
+    }
+  };
+
+  window.editTrip = () => {
+    if (!currentTripId) return;
+    const t = trips.find(x => x.id === currentTripId);
+    if (!t) return;
+    window._editingTripId = currentTripId;
+    document.getElementById('tripModalTitle').textContent = 'Edit trip';
+    document.getElementById('tripSaveBtn').textContent = 'Save changes';
+    document.getElementById('tripName').value = t.name || '';
+    document.getElementById('tripStart').value = t.startDate || '';
+    document.getElementById('tripEnd').value = t.endDate || '';
+    document.getElementById('tripLocs').value = t.locations || '';
+    document.getElementById('tripNote').value = t.note || '';
+    window._selectedEmoji = t.emoji || '';
+    document.querySelectorAll('#tripEmojiRow button').forEach(b => {
+      b.classList.toggle('active', (b.getAttribute('data-e') || '') === (t.emoji || ''));
+    });
+    document.getElementById('tripModal').classList.add('active');
+  };
+
+  window.deleteTrip = async () => {
+    if (!currentTripId) return;
+    const trip = trips.find(t => t.id === currentTripId);
+    const photoCount = memories.filter(m => m.tripId === currentTripId).length;
+    if (!confirm('Delete "' + trip.name + '"? This will also delete ' + photoCount + ' photo' + (photoCount===1?'':'s') + ' inside it.')) return;
+    try {
+      toastLoading("Deleting trip...");
+      const photos = memories.filter(m => m.tripId === currentTripId);
+      await Promise.all(photos.map(m => deleteDoc(doc(db, "memories", m.id))));
+      await deleteDoc(doc(db, "trips", currentTripId));
+      toast("&#10003; Trip deleted");
+      goHome();
+    } catch (err) {
+      toast("Delete failed: " + err.message, 4000);
+    }
+  };
+
+  document.querySelectorAll('#tripEmojiRow button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#tripEmojiRow button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      window._selectedEmoji = b.getAttribute('data-e') || '';
+    });
+  });
+
+  document.getElementById('tripModal').addEventListener('click', (e) => {
+    if (e.target.id === 'tripModal') closeCreateTrip();
+  });
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  window.scrollToId = (id) => {
+    goHome();
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100);
+  };
+
+  function escapeHtml(s) {
+    return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function renderHome() {
+    const hero = document.getElementById('heroCard');
+    hero.querySelector('.placeholder')?.remove();
+    if (settings.heroImage) {
+      hero.classList.remove('empty'); hero.classList.add('has-photo');
+      hero.style.setProperty('--bg', 'url("' + settings.heroImage + '")');
+      hero.style.setProperty('--bg-pos', 'center ' + (settings.heroFocalY ?? 22) + '%');
+      hero.onclick = null;
+      hero.style.cursor = 'default';
+    } else {
+      hero.classList.add('empty'); hero.classList.remove('has-photo');
+      hero.onclick = null; hero.style.cursor = 'default';
+      const pp = document.createElement('div');
+      pp.className = 'placeholder';
+      pp.textContent = 'Click "Change cover" to set your story cover photo';
+      hero.insertBefore(pp, hero.querySelector('h1'));
+    }
+
+    const stats = document.getElementById('statsCard');
+    stats.querySelector('.bg')?.remove();
+    stats.querySelector('.fade')?.remove();
+    if (settings.chaptersImage) {
+      stats.classList.remove('empty');
+      const bg = document.createElement('div'); bg.className = 'bg';
+      bg.style.backgroundImage = 'url("' + settings.chaptersImage + '")';
+      bg.style.backgroundPosition = 'center ' + (settings.chaptersFocalY ?? 22) + '%';
+      const fade = document.createElement('div'); fade.className = 'fade';
+      stats.insertBefore(bg, stats.firstChild);
+      stats.insertBefore(fade, stats.querySelector('h2'));
+    } else {
+      stats.classList.add('empty');
+    }
+
+    const list = document.getElementById('statList');
+    if (trips.length === 0) {
+      list.innerHTML = '<div class="stat-row" onclick="openCreateTrip()"><span class="icon">+</span> Create your first trip</div>';
+    } else {
+      list.innerHTML = trips.slice(0, 5).map((t, i) => {
+        const cnt = memories.filter(m => m.tripId === t.id).length;
+        return '<div class="stat-row" onclick="openTrip(\'' + t.id + '\')">' +
+          '<span class="icon ' + ICON_COLORS[i % ICON_COLORS.length] + '">&#10003;</span> ' +
+          (t.emoji||'') + ' ' + escapeHtml(t.name) + ' &middot; ' + cnt + ' photo' + (cnt===1?'':'s') +
+          '</div>';
+      }).join('') + '<div class="stat-row" onclick="openCreateTrip()" style="background:rgba(255,255,255,0.75);"><span class="icon">+</span> Create a new trip</div>';
+    }
+
+    const storyPhoto = document.getElementById('storyPhoto');
+    if (memories.length >= 1) {
+      storyPhoto.classList.remove('empty');
+      const sp = memories[Math.min(1, memories.length-1)];
+      storyPhoto.style.backgroundImage = 'url("' + sp.image + '")';
+      storyPhoto.style.backgroundPosition = 'center ' + (sp.focalY ?? 22) + '%';
+    } else {
+      storyPhoto.classList.add('empty'); storyPhoto.style.backgroundImage = '';
+    }
+    // 5 pinned slots (user-picked) + 10 random from memories = 15 total
+    const strip = document.getElementById('photoStrip');
+    let stripHtml = '';
+    const pinnedImages = new Set();
+    // First 5: pinned slots
+    for (let i = 0; i < 5; i++) {
+      const slot = stripImages[i];
+      if (slot && slot.image) {
+        pinnedImages.add(slot.image);
+        const pos = 'center ' + (slot.focalY ?? 22) + '%';
+        stripHtml += '<div class="strip-tile pinned">' +
+          '<div class="strip-bg" style="background-image:url(\'' + slot.image + '\'); background-position:' + pos + '"></div>' +
+          '<span class="pin-badge">&#128204;</span>' +
+          '<button class="strip-edit" onclick="event.stopPropagation(); pickStripSlot(' + i + ', event)">Change</button>' +
+          '<button class="strip-del" onclick="event.stopPropagation(); deleteStripSlot(' + i + ', event)">&times;</button>' +
+          '</div>';
+      } else {
+        stripHtml += '<div class="strip-tile empty" onclick="pickStripSlot(' + i + ')">' +
+          '<div><div style="font-size:20px; margin-bottom:4px;">+</div>Pin photo</div>' +
+          '</div>';
+      }
+    }
+    // 10 random from memories, excluding already-pinned
+    const pool = memories.filter(m => !pinnedImages.has(m.image));
+    const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 5);
+    shuffled.forEach(m => {
+      const cap = (m.caption || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      stripHtml += '<div class="strip-tile" onclick="openTrip(\'' + (m.tripId || '') + '\')">' +
+        '<img src="' + m.image + '" alt="" loading="lazy">' +
+        (cap ? '<div class="strip-cap">' + cap + '</div>' : '') +
+        '</div>';
+    });
+    strip.innerHTML = stripHtml;
+
+    const tripsGrid = document.getElementById('tripsGrid');
+    const newTripCard = '<div class="trip-card new-trip" onclick="openCreateTrip()"><div style="text-align: center;"><div class="plus">+</div><div class="lbl">Create a Trip</div></div></div>';
+
+    if (trips.length === 0) {
+      tripsGrid.innerHTML = newTripCard;
+    } else {
+      tripsGrid.innerHTML = trips.map(t => {
+        const tripPhotos = memories.filter(m => m.tripId === t.id);
+        const cover = t.coverImage || (tripPhotos[0] && tripPhotos[0].image) || '';
+        const coverPos = t.coverFocalY ?? (tripPhotos[0] && tripPhotos[0].focalY) ?? 22;
+        const dateStr = (t.startDate && t.endDate)
+          ? formatDate(t.startDate) + ' - ' + formatDate(t.endDate)
+          : (t.startDate ? formatDate(t.startDate) : '');
+        return '<div class="trip-card" onclick="openTrip(\'' + t.id + '\')">' +
+          '<div class="cover" style="' + (cover ? 'background-image:url(\'' + cover + '\'); background-position: center ' + coverPos + '%;' : '') + '">' +
+            '<button class="trip-cover-btn" onclick="event.stopPropagation(); pickTripCover(\'' + t.id + '\')">Set cover</button>' +
+          '</div>' +
+          '<div class="t-title">' + escapeHtml(t.name) + (t.emoji ? ' <span>' + t.emoji + '</span>' : '') + '</div>' +
+          '<div class="t-meta">' + dateStr + (t.locations ? ' &middot; ' + escapeHtml(t.locations) : '') + '</div>' +
+          '<div class="t-pill">&#128247; ' + tripPhotos.length + ' Photo' + (tripPhotos.length===1?'':'s') + '</div>' +
+          '</div>';
+      }).join('') + newTripCard;
+    }
+
+    document.getElementById('chapterCountLabel').textContent =
+      trips.length + ' trip' + (trips.length===1?'':'s') + ' \u00b7 ' + memories.length + ' memor' + (memories.length===1?'y':'ies');
+  }
+
+  // Expose renderHome for the album refresh
+  window._renderHome = renderHome;
+</script>
+</body>
+</html>
