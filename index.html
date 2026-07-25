@@ -6,7 +6,7 @@
 <title>Our Story</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --cream: #f2ebdd;
@@ -21,8 +21,8 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 0;
-    font-family: "Helvetica Neue", -apple-system, "Segoe UI", sans-serif;
-    background: #efe7d6;
+    font-family: "Manrope", "Helvetica Neue", -apple-system, "Segoe UI", sans-serif;
+    background: #f4eee3;
     color: var(--ink);
   }
   .wrap { max-width: 1400px; margin: 0 auto; padding: 12px; }
@@ -32,8 +32,8 @@
     padding: 8px 12px 22px;
     font-size: 12px;
   }
-  .brand { font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
-  .brand::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .brand { font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .brand::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #a6533d; box-shadow: 0 0 0 5px rgba(166,83,61,0.12); }
   .tagline { color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
   .fb-status {
     display: inline-flex; align-items: center; gap: 6px;
@@ -82,8 +82,30 @@
     z-index: 0;
   }
   .hero-card h1 {
-    font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 0.9;
-    letter-spacing: -2px; text-transform: uppercase; margin: 0; max-width: 600px;
+    font-family: "Manrope", "Helvetica Neue", sans-serif;
+    font-size: clamp(46px, 6.4vw, 88px); font-weight: 800; line-height: 0.88;
+    letter-spacing: -4px; text-transform: uppercase; margin: 0; max-width: 760px;
+  }
+
+  /* LIVE STORY COUNTS */
+  .story-counts {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    margin: 0 4px 20px; padding: 20px 0;
+    border-top: 1px solid rgba(26,22,19,0.16);
+    border-bottom: 1px solid rgba(26,22,19,0.16);
+  }
+  .story-count {
+    min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    border-right: 1px solid rgba(26,22,19,0.14);
+  }
+  .story-count:last-child { border-right: 0; }
+  .story-count strong {
+    font-family: "Fraunces", Georgia, serif; font-size: 32px; font-weight: 500;
+    line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums;
+  }
+  .story-count span {
+    color: var(--ink-2); font-size: 10px; font-weight: 600;
+    letter-spacing: 1.1px; text-transform: uppercase;
   }
   .pill {
     display: inline-flex; align-items: center; gap: 8px;
@@ -233,8 +255,11 @@
     border: 0; border-radius: 14px; background: white;
     font-size: 13px; font-family: inherit; color: var(--ink);
   }
-  input:focus, textarea:focus, select:focus { outline: 2px solid var(--ink); }
-  .field-label { font-size: 11px; color: var(--ink-2); margin: 4px 4px 6px; letter-spacing: 0.3px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid rgba(166,83,61,0.7); }
+  .field-label {
+    font-size: 9.5px; color: var(--ink-2); margin: 4px 2px 7px;
+    letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700;
+  }
   .radio-group { background: white; border-radius: 14px; padding: 4px; margin-bottom: 10px; }
   .radio-row {
     display: flex; align-items: center; gap: 10px;
@@ -243,11 +268,12 @@
   .radio-row:hover { background: var(--cream); }
   .radio-row input { width: auto; margin: 0; accent-color: var(--ink); }
   button.submit {
-    width: 100%; padding: 14px; border: 0; background: var(--accent); color: #f2ebdd;
-    border-radius: 14px; font-weight: 600; font-size: 13px;
-    cursor: pointer; letter-spacing: 0.5px; margin-top: 6px;
+    width: 100%; padding: 14px; border: 0; background: #a6533d; color: #fdf9f2;
+    border-radius: 999px; font-weight: 700; font-size: 12px;
+    cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px;
+    box-shadow: 0 8px 22px rgba(166,83,61,0.22);
   }
-  button.submit:hover { background: #000; }
+  button.submit:hover { background: #8f4433; }
   button.submit:disabled { opacity: 0.6; cursor: wait; }
 
   /* Album detail */
@@ -309,7 +335,7 @@
   .modal-backdrop.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal {
-    background: var(--cream); border-radius: var(--radius);
+    background: #fbf8f1; border-radius: var(--radius);
     padding: 32px; max-width: 520px; width: 100%;
     max-height: 92vh; overflow-y: auto;
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
@@ -317,14 +343,15 @@
   }
   @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } }
   .modal h2 {
-    font-size: 30px; font-weight: 800; line-height: 0.95;
-    letter-spacing: -1px; text-transform: uppercase; margin: 0 0 6px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 34px; font-weight: 500; line-height: 0.95;
+    letter-spacing: -0.03em; text-transform: none; margin: 0 0 8px;
   }
-  .modal .mo-sub { color: var(--ink-2); font-size: 13px; margin: 0 0 20px; }
+  .modal .mo-sub { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; margin: 0 0 22px; }
   .modal .preview-wrap {
     position: relative; width: 100%; aspect-ratio: 16/10;
-    border-radius: 16px; overflow: hidden;
-    background: var(--cream-2);
+    border-radius: 18px; overflow: hidden;
+    background: #eee5d4; box-shadow: 0 8px 26px rgba(65,49,35,0.1);
     cursor: grab; user-select: none;
     margin-bottom: 20px;
     touch-action: none;
@@ -359,12 +386,12 @@
     .rotate-btn {
     position: absolute; top: 10px; left: 10px; z-index: 5;
     width: 36px; height: 36px; border-radius: 50%; border: 0;
-    background: rgba(0,0,0,0.65); color: white; cursor: pointer;
+    background: rgba(255,255,255,0.9); color: var(--ink); cursor: pointer;
     font-size: 18px; display: flex; align-items: center; justify-content: center;
     backdrop-filter: blur(4px); transition: background 0.15s;
     font-family: inherit;
   }
-  .rotate-btn:hover { background: rgba(0,0,0,0.85); }
+  .rotate-btn:hover { background: #fff; }
   .edit-preview-wrap {
     position: relative; width: 100%; aspect-ratio: 4/3;
     border-radius: 14px; overflow: hidden; background: var(--cream-2);
@@ -380,7 +407,7 @@
   }
   .modal .drag-hint {
     position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,0.65); color: white;
+    background: rgba(255,255,255,0.9); color: var(--ink); backdrop-filter: blur(8px);
     padding: 6px 14px; border-radius: 999px;
     font-size: 11px; letter-spacing: 0.3px; font-weight: 500;
     pointer-events: none; backdrop-filter: blur(4px);
@@ -389,35 +416,45 @@
   .modal .drag-hint.hidden { opacity: 0; transition: opacity 0.3s; }
   .modal .focal-pos {
     position: absolute; top: 10px; right: 10px;
-    background: rgba(0,0,0,0.65); color: white;
+    background: rgba(255,255,255,0.9); color: var(--ink); backdrop-filter: blur(8px);
     padding: 4px 10px; border-radius: 999px;
     font-size: 10px; font-weight: 600;
     pointer-events: none; letter-spacing: 0.5px;
   }
   .modal .quality-toggle { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
   .modal .quality-toggle .qopt {
-    border: 1.5px solid rgba(0,0,0,0.12); border-radius: 14px; padding: 10px 10px;
-    cursor: pointer; background: transparent; text-align: left; font-family: inherit;
-    transition: all 0.15s;
+    border: 1.5px solid rgba(26,22,19,0.14); border-radius: 16px; padding: 11px 12px;
+    cursor: pointer; background: #fff; text-align: left; font-family: inherit;
+    transition: all 0.15s; position: relative;
   }
-  .modal .quality-toggle .qopt:hover:not(.disabled) { border-color: rgba(0,0,0,0.3); }
-  .modal .quality-toggle .qopt.active { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+  .modal .quality-toggle .qopt:hover:not(.disabled) { border-color: rgba(166,83,61,0.5); }
+  .modal .quality-toggle .qopt.active {
+    border-color: #a6533d; background: rgba(166,83,61,0.07); color: var(--ink);
+    box-shadow: 0 0 0 1px #a6533d inset;
+  }
+  .modal .quality-toggle .qopt.active .qt { color: #a6533d; }
   .modal .quality-toggle .qopt.disabled { opacity: 0.45; cursor: not-allowed; }
-  .modal .quality-toggle .qopt .qt { font-weight: 700; font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .modal .quality-toggle .qopt .qt { font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
   .modal .quality-toggle .qopt .qs { font-size: 11px; opacity: 0.75; margin-top: 3px; }
   .modal .field-label { margin-top: 12px; }
   .modal .modal-actions {
     display: flex; gap: 10px; margin-top: 20px;
   }
   .modal .modal-actions .cancel-btn {
-    flex: 0 0 auto; background: transparent; border: 1px solid rgba(0,0,0,0.15);
-    padding: 14px 22px; border-radius: 14px; font-weight: 600;
-    font-size: 13px; cursor: pointer; font-family: inherit; color: var(--ink);
+    flex: 0 0 auto; background: transparent; border: 1px solid rgba(26,22,19,0.18);
+    padding: 14px 22px; border-radius: 999px; font-weight: 600;
+    font-size: 12px; cursor: pointer; font-family: inherit; color: var(--ink);
   }
   .modal .modal-actions .cancel-btn:hover { background: rgba(0,0,0,0.05); }
   .modal .modal-actions button.submit { flex: 1; margin-top: 0; }
 
   @media (max-width: 780px) {
+    .story-counts { grid-template-columns: 1fr 1fr; padding: 8px 0; }
+    .story-count { min-height: 56px; }
+    .story-count:nth-child(2) { border-right: 0; }
+    .story-count:nth-child(-n+2) { border-bottom: 1px solid rgba(26,22,19,0.14); }
+    .story-count strong { font-size: 27px; }
+    .story-count span { font-size: 9px; }
     .story-row, .form-card { grid-template-columns: 1fr; }
     .fleet { grid-template-columns: 1fr; }
     .fleet .row-label { aspect-ratio: 16/9; }
@@ -482,133 +519,225 @@
   .trip-card.new-trip .plus { font-size: 40px; color: var(--ink-2); font-weight: 300; }
   .trip-card.new-trip .lbl { font-size: 13px; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 
-  /* ==================== TRIP DETAIL VIEW ==================== */
+  /* ==================== TRIP DETAIL VIEW (editorial) ==================== */
   .trip-detail { display: none; }
   .trip-detail.active { display: block; }
   .home-view.hidden { display: none; }
 
-  .trip-hero { display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; margin: 20px 0 60px; }
-  @media (max-width: 900px) { .trip-hero { grid-template-columns: 1fr; gap: 20px; } }
-  .trip-info { position: relative; }
-  .trip-info h1 {
-    font-family: 'Caveat', cursive; font-weight: 700; font-size: 72px;
-    margin: 0 0 20px; line-height: 1; letter-spacing: -1px;
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  .td-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0 12px; }
+  .td-btn {
+    border: 1px solid rgba(26,22,19,0.16); border-radius: 999px;
+    background: rgba(255,255,255,0.45); padding: 10px 16px; color: var(--ink);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    cursor: pointer; font-family: inherit; transition: all 0.15s; white-space: nowrap;
   }
-  .trip-info .dates, .trip-info .locs { font-size: 15px; color: var(--ink); font-weight: 500; margin-bottom: 6px; }
-  .trip-info .locs { margin-bottom: 24px; }
-  .trip-info .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    border: 1.5px solid var(--ink); padding: 8px 16px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; margin-bottom: 30px;
-  }
-  .trip-info .airplane {
-    height: 40px; margin: 20px 0;
-    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40"><path d="M5 20 Q 40 5, 80 25 T 160 20" stroke="%235c4a3a" stroke-width="1.5" fill="none" stroke-dasharray="3,4"/><text x="160" y="28" font-size="26">%E2%9C%88</text></svg>') no-repeat left center;
-    background-size: contain;
-  }
-  .trip-info .tnote { font-family: 'Caveat', cursive; font-size: 26px; line-height: 1.35; color: var(--ink); max-width: 320px; }
-  .trip-info .actions { display: flex; gap: 8px; margin-top: 20px; }
-  .trip-info .actions button {
-    padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.4px; cursor: pointer;
-    border: 1.5px solid rgba(0,0,0,0.2); background: transparent; color: var(--ink);
-    font-family: inherit;
-  }
-  .trip-info .actions button:hover { border-color: var(--ink); }
-  .trip-info .actions .delete { color: #a04040; }
+  .td-btn:hover { border-color: var(--ink); }
+  .td-btn.td-danger { color: #9c4238; }
+  .td-btn.td-danger:hover { border-color: #9c4238; }
+  .td-top-actions { display: flex; gap: 8px; align-items: center; }
+  .td-manage.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .td-trip-tools { display: none; gap: 8px; }
+  .trip-detail.manage-mode .td-trip-tools { display: flex; }
 
-  .scrapbook { position: relative; height: 560px; min-width: 300px; }
-  @media (max-width: 900px) { .scrapbook { height: 400px; } }
-  .polaroid {
-    position: absolute; background: white; padding: 10px 10px 40px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.08);
-    transition: transform 0.2s, z-index 0s;
+  .trip-head {
+    display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end;
+    padding: 40px 4px 28px; border-bottom: 1px solid rgba(26,22,19,0.14);
   }
-  .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
-  .polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .polaroid .pcap {
-    position: absolute; bottom: 8px; left: 10px; right: 10px;
-    font-family: 'Caveat', cursive; font-size: 15px; color: var(--ink-2); text-align: center;
+  .trip-head .kicker {
+    display: flex; align-items: center; gap: 10px; color: #a6533d;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
   }
-  .polaroid::before {
-    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-3deg);
-    width: 55px; height: 20px; background: rgba(220,200,150,0.55);
-    border: 1px solid rgba(180,160,110,0.4);
+  .trip-head .kicker::before { content: ""; width: 30px; height: 1px; background: #a6533d; }
+  .trip-head h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(56px, 8vw, 108px); line-height: 0.82; letter-spacing: -0.05em;
+    margin: 20px 0 22px; text-transform: none;
+  }
+  .trip-head h1 .temoji { font-size: 0.42em; vertical-align: 0.42em; letter-spacing: 0; }
+  .trip-head .intro { max-width: 520px; color: var(--ink-2); font-size: 13px; line-height: 1.7; margin: 0; }
+  .trip-head .meta { display: flex; gap: 34px; padding-bottom: 5px; }
+  .trip-head .meta-item span {
+    display: block; color: var(--ink-2); font-size: 9px;
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 7px;
+  }
+  .trip-head .meta-item strong { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 18px; white-space: nowrap; }
+
+  .td-cover {
+    width: 100%; height: 440px; margin: 18px auto 54px;
+    border-radius: var(--radius); overflow: hidden; position: relative; background: #d5cbbd;
+  }
+  .td-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .td-cover::after {
+    content: ""; position: absolute; inset: 55% 0 0;
+    background: linear-gradient(transparent, rgba(14,10,8,0.62)); pointer-events: none;
+  }
+  .td-cover.empty { background: var(--cream-2); }
+  .td-cover.empty::after { display: none; }
+  .td-cover.empty::before {
+    content: "No cover yet - click Change cover"; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-2); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .td-cover .td-cover-copy {
+    position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 24px; color: #fff;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+  }
+  .td-cover.empty .td-cover-copy { color: var(--ink); }
+  .td-cover .td-cover-copy h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(32px, 4vw, 54px); line-height: 0.95; margin: 0 0 6px; letter-spacing: -0.02em;
+  }
+  .td-cover .td-cover-copy p { margin: 0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+  .td-cover .td-add {
+    border: 0; border-radius: 999px; background: #fff; color: var(--ink);
+    padding: 13px 18px; font-size: 11px; font-weight: 700; cursor: pointer;
+    font-family: inherit; box-shadow: 0 8px 24px rgba(0,0,0,0.14); flex: none;
+  }
+  .td-cover .td-setcover {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    background: rgba(255,255,255,0.9); color: var(--ink); border: 0;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.4px; text-transform: uppercase; cursor: pointer;
+    backdrop-filter: blur(6px); font-family: inherit; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .td-cover .td-setcover:hover { background: white; }
+
+  .td-gallery-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    border-bottom: 1px solid rgba(26,22,19,0.14); padding-bottom: 18px;
+  }
+  .td-gallery-head h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(44px, 5vw, 72px); line-height: 0.88; margin: 0;
+    letter-spacing: -0.045em; text-transform: none;
+  }
+  .td-gallery-tools { display: flex; align-items: center; gap: 18px; }
+  .td-gallery-tools p { max-width: 360px; margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.65; }
+  .td-gallery-add {
+    flex: none; border: 0; border-radius: 999px; background: var(--ink); color: #fff;
+    padding: 13px 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+    cursor: pointer; font-family: inherit; box-shadow: 0 8px 22px rgba(33,28,24,0.12);
+  }
+  .td-gallery-add:hover { background: #a6533d; }
+
+  .td-filters { display: flex; gap: 7px; padding: 20px 0 8px; overflow: auto; }
+  .td-filter {
+    flex: none; border: 1px solid rgba(26,22,19,0.16); background: transparent;
+    padding: 9px 14px; border-radius: 999px; color: var(--ink);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; font-family: inherit;
+  }
+  .td-filter.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .td-cat-section { padding: 34px 0 54px; border-top: 1px solid rgba(26,22,19,0.14); }
+  .td-cat-section:first-child { border-top: 0; padding-top: 14px; }
+  .td-cat-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+  .td-cat-title h3 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(30px, 4vw, 50px); line-height: 0.92; margin: 0;
+    letter-spacing: -0.035em; text-transform: none;
+  }
+  .td-cat-side { display: flex; align-items: center; gap: 12px; padding-bottom: 4px; }
+  .td-cat-side span { color: var(--ink-2); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .td-cat-add {
+    border: 1px solid rgba(26,22,19,0.16); background: transparent; border-radius: 999px;
+    padding: 8px 13px; color: var(--ink); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: inherit;
+  }
+  .td-cat-add:hover { border-color: var(--ink); }
+
+  .td-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(0, 320px)); gap: 16px; }
+  .td-cat-grid.single { grid-template-columns: repeat(auto-fill, minmax(0, 320px)); }
+  .td-memory {
+    background: #fbf8f1; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 8px 26px rgba(65,49,35,0.06); transition: transform 0.2s;
+  }
+  .td-memory:hover { transform: translateY(-3px); }
+  .td-memory .photo { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #d6ccbd; cursor: zoom-in; }
+  .td-memory.landscape { grid-column: auto; }
+  .td-memory.landscape .photo { aspect-ratio: 3/4; }
+  .td-memory .photo img {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .td-memory:hover .photo img { transform: scale(1.02); }
+  .td-memory .photo-num {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 7px 10px; font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+  }
+  .td-memory .details { padding: 17px 18px 19px; }
+  .td-memory .details-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .td-memory .details h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.05; margin: 0; }
+  .td-memory .date { font-size: 10px; color: var(--ink-2); white-space: nowrap; padding-top: 7px; }
+  .td-memory .mnote { margin-top: 8px; color: var(--ink-2); font-size: 12px; line-height: 1.55; }
+  .td-memory .mcat { margin-top: 8px; color: var(--ink-2); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .td-memory .manage-actions { display: none; gap: 7px; margin-top: 15px; padding-top: 14px; border-top: 1px solid rgba(26,22,19,0.14); }
+  .trip-detail.manage-mode .manage-actions { display: flex; }
+  .manage-actions .small {
+    border: 1px solid rgba(26,22,19,0.16); background: transparent; border-radius: 999px;
+    padding: 8px 13px; color: var(--ink); font-size: 10px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .manage-actions .small:hover { border-color: var(--ink); }
+  .manage-actions .small.delete { color: #9c4238; margin-left: auto; }
+  .manage-actions .small.delete:hover { border-color: #9c4238; }
+
+  .td-closing {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(26,22,19,0.14);
+    color: var(--ink-2); font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase;
+  }
+  .td-closing em {
+    font-family: "Fraunces", Georgia, serif; font-style: normal; font-weight: 500;
+    font-size: 20px; color: var(--ink); letter-spacing: 0; text-transform: none;
   }
 
-  .cat-section { margin: 50px 0; }
-  .cat-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin-bottom: 22px; padding-bottom: 12px;
-    border-bottom: 1.5px solid rgba(0,0,0,0.15);
+  @media (max-width: 800px) {
+    .trip-head { display: block; padding: 30px 4px 22px; overflow: hidden; }
+    .trip-head h1 { font-size: clamp(48px, 13vw, 64px); }
+    .trip-head .meta { margin-top: 26px; gap: 26px; flex-wrap: wrap; }
+    .trip-head .meta-item strong { font-size: 16px; }
+    .td-cover { height: 340px; margin: 12px auto 44px; border-radius: 22px; }
+    .td-cover .td-cover-copy { left: 20px; right: 20px; bottom: 18px; }
+    .td-cover .td-cover-copy h2 { font-size: 34px; }
+    .td-cover .td-add { display: none; }
+    .td-gallery-head { display: block; }
+    .td-gallery-tools { display: block; }
+    .td-gallery-tools p { margin: 14px 0 0; }
+    .td-gallery-add { margin-top: 16px; width: 100%; min-height: 44px; }
+    .td-cat-section { padding: 28px 0 42px; }
+    .td-cat-grid, .td-cat-grid.single { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .td-memory { border-radius: 16px; }
+    .td-memory .details { padding: 14px; }
+    .td-memory .details h3 { font-size: 20px; }
+    .td-memory .details-top { display: block; }
+    .td-memory .date { display: block; margin-top: 7px; padding-top: 0; }
+    .td-closing { display: block; line-height: 2; }
+    .td-closing em { display: block; margin-top: 7px; }
   }
-  .cat-head h2 { font-weight: 800; font-size: 28px; letter-spacing: -1px; text-transform: uppercase; margin: 0; }
-  .cat-head h2 .cnt { font-size: 13px; color: var(--ink-2); font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: 12px; }
-  .cat-head .add { font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; cursor: pointer; background: transparent; border: 0; font-family: inherit; }
-  .cat-head .add:hover { color: var(--ink); }
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  @media (max-width: 780px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
-  .cat-card {
-    background: white; border-radius: 12px; overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06); cursor: pointer; transition: transform 0.15s;
-  }
-  .cat-card:hover { transform: translateY(-2px); }
-  .cat-card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; }
-  .cat-card.landscape { grid-column: span 2; }
-  .cat-card.landscape img { aspect-ratio: 4/3; }
-  @media (max-width: 780px) {
-    .cat-card.landscape { grid-column: span 2; }
+  @media (max-width: 520px) {
+    .td-topbar { flex-wrap: wrap; }
+    .td-cat-grid, .td-cat-grid.single { grid-template-columns: minmax(0, 300px); justify-content: center; }
   }
   /* Orientation toggle */
   .orient-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
   .orient-toggle .oopt {
     display: flex; flex-direction: column; align-items: center; gap: 8px;
-    padding: 14px 12px; background: white; border: 1.5px solid rgba(0,0,0,0.12);
-    border-radius: 12px; cursor: pointer; transition: all 0.15s;
-    font-family: inherit;
+    padding: 13px 12px; background: white; border: 1.5px solid rgba(26,22,19,0.14);
+    border-radius: 16px; cursor: pointer; transition: all 0.15s;
+    font-family: inherit; color: var(--ink);
   }
-  .orient-toggle .oopt:hover { border-color: var(--ink); }
-  .orient-toggle .oopt.active { border-color: var(--ink); background: var(--ink); color: white; }
+  .orient-toggle .oopt:hover { border-color: rgba(166,83,61,0.5); }
+  .orient-toggle .oopt.active {
+    border-color: #a6533d; background: rgba(166,83,61,0.07); color: #a6533d;
+    box-shadow: 0 0 0 1px #a6533d inset;
+  }
   .orient-toggle .oicon { background: currentColor; border-radius: 3px; opacity: 0.85; }
-  .orient-toggle .ot { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .orient-toggle .ot { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
   /* Preview wrap adapts to orientation */
   .modal .preview-wrap.pw-portrait { aspect-ratio: 3/4; max-height: 380px; margin-left: auto; margin-right: auto; max-width: 300px; }
   .modal .preview-wrap.pw-landscape { aspect-ratio: 4/3; }
-  .cat-card .cc-info { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; background: white; }
-  .cc-head { display: flex; gap: 12px; align-items: flex-start; }
-  .cc-icon {
-    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 16px;
-    background: #e8f0fe; color: #1a73e8;
-  }
-  .cc-icon.food    { background: #e8f0fe; color: #1a73e8; }
-  .cc-icon.places  { background: #e6f4ea; color: #137333; }
-  .cc-icon.moments { background: #fce8f4; color: #c2185b; }
-  .cc-icon.sunsets { background: #fef4e0; color: #d97706; }
-  .cc-icon.us      { background: #f3e8fd; color: #7c3aed; }
-  .cc-icon.custom  { background: rgba(0,0,0,0.06); color: var(--ink); }
-  .cc-text { flex: 1; min-width: 0; }
-  .cc-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-  .cc-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.4;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .cc-date-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-left: 46px; }
-  .cc-cal { color: #1a73e8; font-size: 14px; }
-  .cc-date { color: #1a73e8; font-weight: 600; font-size: 13px; }
-  .cc-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-left: 46px; }
-  .cc-edit {
-    background: rgba(0,0,0,0.05); color: var(--ink); border: 0;
-    padding: 7px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    cursor: pointer; font-family: inherit;
-  }
-  .cc-edit:hover { background: rgba(0,0,0,0.09); }
-  .cc-del {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(0,0,0,0.05); border: 0; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--ink-2); font-size: 18px; line-height: 1; padding: 0;
-  }
-  .cc-del:hover { background: #fce8e8; color: #a04040; }
 
   /* Chapters cover button */
   .chapters-summary { position: relative; }
@@ -622,6 +751,20 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   }
   .stats-cover-btn:hover, .story-cover-btn:hover { background: white; }
+
+  /* Photo strip header */
+  .strip-head { margin: 44px 4px 4px; padding-top: 26px; border-top: 1px solid rgba(26,22,19,0.14); }
+  .strip-head .kicker {
+    display: flex; align-items: center; gap: 10px; color: #a6533d;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .strip-head .kicker::before { content: ""; width: 30px; height: 1px; background: #a6533d; }
+  .strip-head h2 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(38px, 4.6vw, 64px); line-height: 0.9; letter-spacing: -0.045em;
+    margin: 16px 0 10px; text-transform: none;
+  }
+  .strip-head p { margin: 0; max-width: 440px; color: var(--ink-2); font-size: 12.5px; line-height: 1.65; }
 
   /* 5x2 photo grid: row 1 pinned, row 2 random */
   .photo-strip {
@@ -717,14 +860,15 @@
   /* Category pill buttons */
   .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .cat-pills .catp {
-    background: transparent; border: 1.5px solid rgba(0,0,0,0.15);
-    padding: 8px 14px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    background: transparent; border: 1px solid rgba(26,22,19,0.16);
+    padding: 9px 14px; border-radius: 999px;
+    font-size: 10px; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.08em; text-transform: uppercase;
     font-family: inherit; color: var(--ink);
     transition: all 0.15s;
   }
-  .cat-pills .catp:hover { border-color: rgba(0,0,0,0.4); }
-  .cat-pills .catp.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .cat-pills .catp:hover { border-color: rgba(166,83,61,0.6); }
+  .cat-pills .catp.active { background: #a6533d; color: #fdf9f2; border-color: #a6533d; }
   .cat-pills .catp-custom { border-style: dashed; }
 
   /* Edit trip button */
@@ -733,12 +877,312 @@
   /* Create Trip modal */
   .modal .emoji-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
   .modal .emoji-row button {
-    width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid rgba(0,0,0,0.12);
-    background: transparent; font-size: 20px; cursor: pointer;
+    width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid rgba(26,22,19,0.14);
+    background: #fff; font-size: 20px; cursor: pointer; transition: all 0.15s;
   }
-  .modal .emoji-row button.active { border-color: var(--ink); background: var(--ink); }
+  .modal .emoji-row button:hover { border-color: rgba(166,83,61,0.5); }
+  .modal .emoji-row button.active {
+    border-color: #a6533d; background: rgba(166,83,61,0.1);
+    box-shadow: 0 0 0 1px #a6533d inset;
+  }
   .modal .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+
+  /* ===== RESPONSIVE POLISH: laptop + mobile (final layer) ===== */
+
+  /* Laptop / desktop: hero = full first screen, photo fully fitted (no crop) */
+  @media (min-width: 900px) {
+    .hero-card { aspect-ratio: auto; height: calc(100vh - 128px); min-height: 520px; }
+    .hero-card.has-photo::before {
+      background-size: cover;
+      background-position: var(--bg-pos, center 30%);
+    }
+    .story-counts { margin-top: 30px; }
+    .chapters-summary { min-height: min(62vh, 480px); }
+    .story-wide { aspect-ratio: auto; height: min(48vh, 420px); }
+  }
+
+  /* Tablet / small laptop */
+  @media (max-width: 1100px) {
+    .trip-hero { grid-template-columns: 320px 1fr; gap: 28px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 780px) {
+    .wrap { padding: 10px; }
+    .nav { padding: 6px 4px 16px; }
+    .hero-card h1 { letter-spacing: -2px; }
+    .story-text { padding: 28px 22px; min-height: 0; }
+    .story-photo { min-height: 260px; }
+    .story-wide { aspect-ratio: 16/9; }
+    .trips-header h2 { font-size: 24px; }
+    .form-card { padding: 24px 20px; gap: 24px; }
+    .strip-head { margin-top: 34px; padding-top: 20px; }
+    .photo-strip .strip-tile .strip-cap { font-size: 11px; }
+  }
+
+  /* Phones */
+  @media (max-width: 520px) {
+    .tagline > span:first-child { display: none; }
+    .hero-card { padding: 18px; }
+    .hero-card h1 { font-size: 42px; }
+    .pill { font-size: 11px; padding: 9px 14px; }
+    .upload-btn-float { top: 12px; right: 12px; padding: 9px 13px; font-size: 11px; }
+    .hero-card .cover-btn { top: 12px; left: 12px; padding: 7px 11px; font-size: 10px; }
+    .story-count strong { font-size: 24px; }
+    .modal { padding: 22px 18px; border-radius: 20px; }
+    .modal h2 { font-size: 27px; }
+    .modal .preview-wrap.pw-portrait { max-width: 240px; }
+    .td-cover { height: 260px; }
+    .td-cover .td-cover-copy h2 { font-size: 28px; }
+    .trip-head h1 { font-size: clamp(40px, 14vw, 56px); }
+    .td-gallery-head h2 { font-size: 42px; }
+    .td-cat-title h3 { font-size: 30px; }
+    .td-closing { margin-top: 36px; }
+  }
+
+  /* Very narrow phones */
+  @media (max-width: 400px) {
+    .modal .quality-toggle { grid-template-columns: 1fr; }
+    .modal .quality-toggle .qopt { display: flex; align-items: baseline; gap: 8px; }
+    .story-counts { grid-template-columns: 1fr 1fr; }
+    .trip-head .meta { gap: 18px; }
+  }
+
+  /* ===== OUR CHAPTERS: split panel (final layer) ===== */
+  .ch-split {
+    background: #fbf8f1; border-radius: var(--radius); overflow: hidden;
+    display: grid; grid-template-columns: 380px 1fr; min-height: 480px;
+    margin-bottom: 20px;
+  }
+  .ch-photos { display: grid; grid-template-rows: 1fr; gap: 8px; padding: 8px; }
+  .ch-slot {
+    position: relative; border-radius: calc(var(--radius) - 8px); overflow: hidden;
+    display: flex; align-items: flex-end; padding: 18px; cursor: pointer;
+    background-color: #e7ddca; background-size: contain; background-position: center;
+    background-repeat: no-repeat;
+    min-height: 200px;
+  }
+  .ch-slot:not(.empty) { background-color: #17130f; }
+  .ch-slot:not(.empty)::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45));
+  }
+  .ch-slot .ch-ph {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    color: #8c8172; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+  }
+  .ch-slot.empty .ch-ph { display: flex; }
+  .ch-slot .ch-name-tag {
+    position: relative; z-index: 1; color: #fff;
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 19px;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.4);
+  }
+  .ch-slot.empty .ch-name-tag { color: #6b6257; text-shadow: none; }
+  .ch-slot .ch-edit {
+    position: absolute; top: 12px; right: 12px; z-index: 1;
+    background: rgba(255,255,255,0.92); color: var(--ink); border-radius: 999px;
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 6px 11px; opacity: 0; transition: opacity 0.15s;
+  }
+  .ch-slot:hover .ch-edit { opacity: 1; }
+  .ch-body { padding: 42px 44px 34px; display: flex; flex-direction: column; }
+  .ch-kicker {
+    display: flex; align-items: center; gap: 12px; color: #a6533d;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700;
+  }
+  .ch-kicker::before { content: ''; width: 30px; height: 1px; background: #a6533d; }
+  .ch-title {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(34px, 4vw, 50px); line-height: 1.0; letter-spacing: -1px;
+    text-transform: none; margin: 12px 0 0; color: var(--ink);
+  }
+  .ch-title em { font-style: italic; color: #a6533d; }
+  .ch-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(26,22,19,0.16); border-bottom: 1px solid rgba(26,22,19,0.16);
+    padding: 16px 0; margin: 24px 0 0;
+  }
+  .ch-stat { display: flex; align-items: baseline; justify-content: center; gap: 10px; border-right: 1px solid rgba(26,22,19,0.14); }
+  .ch-stat:last-child { border-right: none; }
+  .ch-stat strong { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: -0.5px; color: var(--ink); }
+  .ch-stat-days strong { color: #a6533d; }
+  .ch-stat span { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+  .ch-rows { flex: 1; }
+  .ch-row {
+    display: grid; grid-template-columns: 44px 1fr auto 24px; align-items: center; gap: 14px;
+    padding: 17px 4px; border-bottom: 1px solid rgba(26,22,19,0.14); cursor: pointer;
+    transition: background 0.15s, padding 0.15s;
+  }
+  .ch-row:hover { background: rgba(166,83,61,0.05); padding-left: 12px; }
+  .ch-num { font-family: "Fraunces", Georgia, serif; font-size: 14px; color: #a6533d; }
+  .ch-name { font-family: "Fraunces", Georgia, serif; font-size: 21px; font-weight: 500; color: var(--ink); letter-spacing: -0.3px; }
+  .ch-count { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+  .ch-arrow { color: #a6533d; font-size: 17px; opacity: 0; transform: translateX(-6px); transition: all 0.15s; text-align: right; }
+  .ch-row:hover .ch-arrow { opacity: 1; transform: none; }
+  .ch-new {
+    margin-top: 22px; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: #a6533d; border: 1px solid #a6533d; border-radius: 999px;
+    padding: 12px 22px; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 13px; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ch-new:hover { background: #a6533d; color: #fff; }
+  @media (max-width: 800px) {
+    .ch-split { grid-template-columns: 1fr; }
+    .ch-photos { grid-template-rows: none; grid-template-columns: 1fr; }
+    .ch-slot { min-height: 240px; }
+    .ch-slot { min-height: 190px; padding: 14px; }
+    .ch-body { padding: 28px 22px 26px; }
+    .ch-name { font-size: 18px; }
+    .ch-stat strong { font-size: 24px; }
+    .ch-stat { gap: 6px; }
+    .ch-stat span { font-size: 9px; letter-spacing: 1.2px; }
+    .ch-arrow { display: none; }
+    .ch-row { grid-template-columns: 36px 1fr auto; }
+  }
+
+  /* ===== UNWRITTEN CHAPTERS + days stat (final layer) ===== */
+  .uw-card { background: #fbf8f1; border-radius: var(--radius); padding: 40px 44px 34px; margin-bottom: 20px; }
+  .uw-sub { color: var(--ink-2); font-size: 13px; margin: 6px 0 20px; }
+  .uw-empty { padding: 22px 4px; color: var(--ink-2); font-size: 13.5px; border-top: 1px solid rgba(26,22,19,0.14); border-bottom: 1px solid rgba(26,22,19,0.14); }
+  .uw-row {
+    display: grid; grid-template-columns: 26px 1fr auto 28px; align-items: center; gap: 14px;
+    padding: 15px 4px; border-top: 1px solid rgba(26,22,19,0.14); cursor: pointer;
+    transition: background 0.15s;
+  }
+  .uw-row:last-of-type { border-bottom: 1px solid rgba(26,22,19,0.14); }
+  .uw-row:hover { background: rgba(166,83,61,0.05); }
+  .uw-tick { width: 17px; height: 17px; border: 1.4px solid rgba(26,22,19,0.4); border-radius: 50%; position: relative; }
+  .uw-name { font-family: "Fraunces", Georgia, serif; font-size: 20px; font-weight: 500; color: var(--ink); }
+  .uw-tag { font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ink-2); font-weight: 700; border: 1px solid rgba(26,22,19,0.25); border-radius: 999px; padding: 5px 12px; }
+  .uw-row.done .uw-tick { background: #a6533d; border-color: #a6533d; }
+  .uw-row.done .uw-tick::after { content: '\2713'; color: #fff; font-size: 10px; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .uw-row.done .uw-name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-2); }
+  .uw-row.done .uw-tag { color: #a6533d; border-color: #a6533d; }
+  .uw-del {
+    background: none; border: none; color: var(--ink-2); font-size: 19px; cursor: pointer;
+    opacity: 0; transition: opacity 0.15s; padding: 0 4px; line-height: 1;
+  }
+  .uw-row:hover .uw-del { opacity: 0.7; }
+  .uw-del:hover { opacity: 1 !important; color: #a6533d; }
+  .uw-addwrap { display: flex; gap: 12px; margin-top: 22px; align-items: center; }
+  .uw-input {
+    flex: 1; max-width: 380px; background: transparent; border: none;
+    border-bottom: 1px solid rgba(26,22,19,0.3); border-radius: 0;
+    font-family: "Fraunces", Georgia, serif; font-size: 17px; color: var(--ink);
+    padding: 10px 2px; outline: none;
+  }
+  .uw-input:focus { border-bottom-color: #a6533d; }
+  .uw-input::placeholder { color: rgba(107,98,87,0.6); font-style: italic; }
+  .uw-add-btn { margin-top: 0; }
+  @media (max-width: 800px) {
+    .uw-card { padding: 28px 22px 26px; }
+    .uw-name { font-size: 17px; }
+    .uw-del { opacity: 0.5; }
+    .uw-addwrap { flex-direction: column; align-items: stretch; }
+    .uw-input { max-width: none; }
+    .ch-stats { grid-template-columns: 1fr 1fr; gap: 14px 0; }
+    .ch-stat:nth-child(2) { border-right: none; }
+  }
+
+  /* ===== ON THIS DAY + CLOSING FOOTER (final layer) ===== */
+  .otd-card {
+    background: #fbf8f1; border-radius: var(--radius); overflow: hidden;
+    display: grid; grid-template-columns: 260px 1fr; margin-bottom: 20px;
+  }
+  .otd-ph { background-size: cover; background-color: #e7ddca; min-height: 210px; }
+  .otd-bd { padding: 30px 34px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .otd-kicker {
+    display: flex; align-items: center; gap: 12px; color: #a6533d;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700;
+  }
+  .otd-kicker::before { content: ''; width: 30px; height: 1px; background: #a6533d; }
+  .otd-bd h3 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 28px; letter-spacing: -0.5px; margin: 0; color: var(--ink); text-transform: none; }
+  .otd-bd h3 em { font-style: italic; color: #a6533d; }
+  .otd-m { font-size: 12.5px; color: var(--ink-2); }
+  .otd-go {
+    align-self: flex-start; margin-top: 8px; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700; color: #a6533d;
+    border-bottom: 1px solid #a6533d; padding-bottom: 2px; cursor: pointer;
+  }
+  .closing-footer {
+    text-align: center; padding: 56px 0 26px; margin-top: 20px;
+    border-top: 1px solid rgba(26,22,19,0.16);
+  }
+  .closing-footer .cf-kicker { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-2); font-weight: 700; margin-bottom: 16px; }
+  .closing-footer h3 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.6px; margin: 0;
+    color: var(--ink); text-transform: none;
+  }
+  .closing-footer h3 em { font-style: italic; color: #a6533d; }
+  .closing-footer .cf-sig { font-family: "Caveat", cursive; font-size: 27px; color: var(--ink-2); margin-top: 14px; }
+  @media (max-width: 700px) {
+    .otd-card { grid-template-columns: 1fr; }
+    .otd-ph { min-height: 200px; }
+    .otd-bd { padding: 24px 20px; }
+    .otd-bd h3 { font-size: 24px; }
+  }
+
+  /* ===== PIN EDIT-LOCK (final layer) ===== */
+  body.locked .upload-btn-float,
+  body.locked .cover-btn,
+  body.locked .strip-edit,
+  body.locked .strip-del,
+  body.locked .strip-tile.empty,
+  body.locked .ch-edit,
+  body.locked .ch-ph,
+  body.locked .ch-new,
+  body.locked .uw-addwrap,
+  body.locked .uw-del,
+  body.locked .td-manage,
+  body.locked .td-add { display: none !important; }
+  body.locked .ch-slot { cursor: default; }
+  body.locked .uw-row { cursor: default; }
+  body.locked .uw-row:hover { background: transparent; }
+
+  .lock-pill {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 24px;
+    border-radius: 999px; padding: 8px 16px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; border: 1px solid rgba(26,22,19,0.3);
+    color: var(--ink-2); background: transparent; font-family: "Manrope", sans-serif;
+    transition: all 0.15s;
+  }
+  .lock-pill:hover { border-color: var(--ink); color: var(--ink); }
+  .lock-pill.unlocked { background: #a6533d; border-color: #a6533d; color: #fff; }
+
+  .pin-backdrop {
+    position: fixed; inset: 0; background: rgba(26,22,19,0.45); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
+  }
+  .pin-backdrop.show { display: flex; }
+  .pin-modal {
+    background: #fbf8f1; border-radius: 24px; padding: 40px 38px 34px;
+    width: 100%; max-width: 380px; text-align: center;
+    box-shadow: 0 30px 80px rgba(26,22,19,0.35);
+  }
+  .pin-modal .pk {
+    display: flex; align-items: center; justify-content: center; gap: 12px; color: #a6533d;
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; margin-bottom: 12px;
+  }
+  .pin-modal .pk::before, .pin-modal .pk::after { content: ''; width: 24px; height: 1px; background: #a6533d; }
+  .pin-modal .pin-h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: -0.5px; margin: 0 0 6px; color: var(--ink); text-transform: none; }
+  .pin-modal .pin-h2 em { font-style: italic; color: #a6533d; }
+  .pin-modal .pin-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 24px; }
+  .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.4px solid rgba(26,22,19,0.35); transition: all 0.12s; }
+  .pin-dot.fill { background: #a6533d; border-color: #a6533d; transform: scale(1.15); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .pin-pad button {
+    background: transparent; border: 1px solid rgba(26,22,19,0.18); border-radius: 16px;
+    font-family: "Fraunces", Georgia, serif; font-size: 22px; color: var(--ink);
+    padding: 13px 0; cursor: pointer; transition: all 0.1s;
+  }
+  .pin-pad button:hover { border-color: #a6533d; color: #a6533d; }
+  .pin-pad button:active { background: rgba(166,83,61,0.1); }
+  .pin-pad button.fn { font-family: "Manrope", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-2); }
+  .pin-modal.shake { animation: pinshake 0.4s; }
+  @keyframes pinshake { 0%,100%{transform:none} 20%,60%{transform:translateX(-9px)} 40%,80%{transform:translateX(9px)} }
 </style>
 </head>
 <body>
@@ -767,16 +1211,9 @@
       <div class="pill-row"><span class="pill">Every moment, saved forever.</span></div>
     </div>
 
-    <input type="file" id="quickPhoto" accept="image/*" style="display:none" onchange="handleQuickUpload(event)">
+    <div class="otd-card" id="otdCard" style="display:none;"></div>
 
-    <div class="chapters-summary empty" id="statsCard">
-      <button class="cover-btn stats-cover-btn" onclick="pickChaptersCover(event)">Change cover</button>
-      <input type="file" id="chaptersFile" accept="image/*" style="display:none" onchange="handleChaptersCoverPick(event)">
-      <h2>OUR<br>CHAPTERS.</h2>
-      <div class="stat-list" id="statList">
-        <div class="stat-row" onclick="scrollToId('add')"><span class="icon">+</span> Add your first memory</div>
-      </div>
-    </div>
+    <input type="file" id="quickPhoto" accept="image/*" style="display:none" onchange="handleQuickUpload(event)">
 
     <div class="story-section">
       <div class="story-row">
@@ -789,21 +1226,45 @@
         </div>
         <div class="story-photo empty" id="storyPhoto"><button class="cover-btn story-cover-btn" onclick="pickStoryCover(event)">Change cover</button><input type="file" id="storyFile" accept="image/*" style="display:none" onchange="handleStoryCoverPick(event)"></div>
       </div>
+      <div class="strip-head">
+        <div class="kicker">Us, in random order</div>
+        <h2>The photo wall.</h2>
+        <p>Five pinned favourites, and a fresh shuffle of the rest every time we visit.</p>
+      </div>
       <div class="photo-strip" id="photoStrip"></div>
     </div>
 
-    <div class="trips-section">
-      <div class="trips-header">
-        <h2>OUR TRIPS</h2>
-        <button class="add-trip-btn" onclick="openCreateTrip()">+ New Trip</button>
-      </div>
-      <div class="trips-grid" id="tripsGrid">
-        <div class="trip-card new-trip" onclick="openCreateTrip()">
-          <div style="text-align: center;">
-            <div class="plus">+</div>
-            <div class="lbl">Create a Trip</div>
-          </div>
+    <div class="ch-split" id="chaptersCard">
+      <div class="ch-photos">
+        <div class="ch-slot empty" id="duoSlotYou" onclick="pickDuo('you', event)">
+          <div class="ch-ph">+ Add photo</div>
+          <span class="ch-edit">Change</span>
+          <span class="ch-name-tag">Us</span>
         </div>
+        <input type="file" id="duoFile" accept="image/*" style="display:none" onchange="handleDuoPick(event)">
+      </div>
+      <div class="ch-body">
+        <div class="ch-kicker">The index</div>
+        <h2 class="ch-title">Our <em>chapters.</em></h2>
+        <div class="ch-stats">
+          <div class="ch-stat"><strong id="liveTripCount">00</strong><span id="liveTripLabel">Trips</span></div>
+          <div class="ch-stat"><strong id="liveMemoryCount">00</strong><span id="liveMemoryLabel">Memories</span></div>
+          <div class="ch-stat ch-stat-days"><strong id="liveDaysCount">0</strong><span>Days of us</span></div>
+          <div class="ch-stat"><strong>&infin;</strong><span>Inside jokes</span></div>
+        </div>
+        <div class="ch-rows" id="chRows"></div>
+        <button class="ch-new" onclick="openCreateTrip()">+ Start a new chapter</button>
+      </div>
+    </div>
+
+    <div class="uw-card" id="uwCard">
+      <div class="ch-kicker">Someday, definitely</div>
+      <h2 class="ch-title">Chapters we <em>haven't written yet.</em></h2>
+      <div class="uw-sub">The list keeps us honest. Tap one when it comes true.</div>
+      <div class="uw-rows" id="uwRows"></div>
+      <div class="uw-addwrap">
+        <input id="uwInput" class="uw-input" placeholder="A place, a plan, a promise..." maxlength="80" onkeydown="if(event.key==='Enter')addDream()">
+        <button class="ch-new uw-add-btn" onclick="addDream()">+ Add a dream</button>
       </div>
     </div>
 
@@ -830,6 +1291,31 @@
       </div>
     </div>
 
+    <div class="closing-footer">
+      <div class="cf-kicker">Chapter by chapter</div>
+      <h3>To be <em>continued.</em></h3>
+      <div class="cf-sig">&mdash; Sandy &amp; Arpita</div>
+      <button class="lock-pill" id="lockPill" onclick="lockClick()">&#128274; Locked</button>
+    </div>
+
+  </div>
+
+  <!-- PIN lock modal -->
+  <div class="pin-backdrop" id="pinBackdrop" onclick="if(event.target===this)closePin()">
+    <div class="pin-modal" id="pinModal">
+      <div class="pk">Just checking</div>
+      <h2 class="pin-h2">Is that <em>you two?</em></h2>
+      <div class="pin-sub">Enter the PIN to unlock editing.</div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad">
+        <button onclick="pinKey(1)">1</button><button onclick="pinKey(2)">2</button><button onclick="pinKey(3)">3</button>
+        <button onclick="pinKey(4)">4</button><button onclick="pinKey(5)">5</button><button onclick="pinKey(6)">6</button>
+        <button onclick="pinKey(7)">7</button><button onclick="pinKey(8)">8</button><button onclick="pinKey(9)">9</button>
+        <button class="fn" onclick="closePin()">Cancel</button><button onclick="pinKey(0)">0</button><button class="fn" onclick="pinBack()">&larr;</button>
+      </div>
+    </div>
   </div>
 
   <!-- Upload Modal -->
@@ -906,24 +1392,54 @@
   </div>
 
   <div class="trip-detail" id="tripDetail">
-    <button class="back-btn" onclick="goHome()">&larr; Back home</button>
-    <div class="trip-hero">
-      <div class="trip-info">
-        <h1 id="tdTitle"></h1>
-        <div class="dates" id="tdDates"></div>
-        <div class="locs" id="tdLocs"></div>
-        <div class="pill" id="tdPill"></div>
-        <div class="airplane"></div>
-        <div class="tnote" id="tdNote"></div>
-        <div class="actions">
-          <button onclick="tripAddPhoto()">+ Add photo</button>
-          <button class="edit-btn" onclick="editTrip()">Edit trip</button>
-          <button class="delete" onclick="deleteTrip()">Delete</button>
+    <div class="td-topbar">
+      <button class="td-btn" onclick="goHome()">&larr; Back to our story</button>
+      <div class="td-top-actions">
+        <div class="td-trip-tools">
+          <button class="td-btn" onclick="editTrip()">Edit trip</button>
+          <button class="td-btn td-danger" onclick="deleteTrip()">Delete trip</button>
         </div>
+        <button class="td-btn td-manage" id="tdManageBtn" onclick="toggleTripManage()">Manage</button>
       </div>
-      <div class="scrapbook" id="tdScrapbook"></div>
     </div>
-    <div id="tdCategories"></div>
+
+    <header class="trip-head">
+      <div>
+        <div class="kicker" id="tdKicker"></div>
+        <h1 id="tdTitle"></h1>
+        <p class="intro" id="tdNote"></p>
+      </div>
+      <div class="meta">
+        <div class="meta-item" id="tdWhenWrap"><span>When</span><strong id="tdDates"></strong></div>
+        <div class="meta-item"><span>Memories</span><strong id="tdCount"></strong></div>
+        <div class="meta-item" id="tdWhereWrap"><span>Where</span><strong id="tdLocs"></strong></div>
+      </div>
+    </header>
+
+    <section class="td-cover empty" id="tdCover">
+      <img id="tdCoverImg" alt="" style="display:none">
+      <button class="td-setcover" onclick="tdPickCover()">Change cover</button>
+      <div class="td-cover-copy">
+        <div>
+          <h2 id="tdCoverTitle"></h2>
+          <p id="tdCoverSub"></p>
+        </div>
+        <button class="td-add" onclick="tripAddPhoto()">&#65291; Add photo</button>
+      </div>
+    </section>
+
+    <section>
+      <header class="td-gallery-head">
+        <h2>Our memories.</h2>
+        <div class="td-gallery-tools">
+          <p>Every photograph from this chapter, kept in one calm gallery we can wander back through whenever we like.</p>
+          <button class="td-gallery-add" onclick="tripAddPhoto()">&#65291; Add photo</button>
+        </div>
+      </header>
+      <div class="td-filters" id="tdFilters"></div>
+      <div id="tdCategories"></div>
+      <div class="td-closing" id="tdClosing"></div>
+    </section>
   </div>
 
   <!-- Create Trip Modal -->
@@ -1051,7 +1567,8 @@
   let memories = [];
   let trips = [];
   let currentTripId = null;
-  let settings = { heroImage: '', heroFocalY: 22, chaptersImage: '', chaptersFocalY: 22, storyImage: '', storyFocalY: 22 };
+  let dreams = [];
+  let settings = { heroImage: '', heroFocalY: 22, chaptersImage: '', chaptersFocalY: 22, storyImage: '', storyFocalY: 22, duoYouImage: '', duoYouFocalY: 30, duoHerImage: '', duoHerFocalY: 30 };
   let stripImages = [null, null, null, null, null];  // 5 slots
   const ICON_COLORS = ['', 'blue', 'green', 'rose', 'violet'];
 
@@ -1118,7 +1635,7 @@
   const tripsQ = query(collection(db, 'trips'), orderBy('createdAt', 'desc'));
 
   function updateStatus() {
-    setStatus("connected", `Firebase live &middot; ${trips.length} trip${trips.length===1?"":"s"}, ${memories.length} memor${memories.length===1?"y":"ies"}`);
+    setStatus("connected", `${trips.length} trip${trips.length===1?"":"s"} · ${memories.length} memor${memories.length===1?"y":"ies"} saved`);
   }
 
   onSnapshot(q, (snap) => {
@@ -1154,14 +1671,21 @@
     renderHome();
   }, (err) => { console.error("Hero settings error:", err); });
 
-  onSnapshot(doc(db, "settings", "chapters"), (snap) => {
+  const dreamsQ = query(collection(db, 'dreams'), orderBy('createdAt', 'asc'));
+  onSnapshot(dreamsQ, (snap) => {
+    dreams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderDreams();
+  }, (err) => { console.error("Dreams error:", err); });
+
+  onSnapshot(doc(db, "settings", "duo_you"), (snap) => {
     if (snap.exists()) {
       const d = snap.data();
-      settings.chaptersImage = d.image || '';
-      settings.chaptersFocalY = d.focalY != null ? d.focalY : 22;
+      settings.duoYouImage = d.image || '';
+      settings.duoYouFocalY = d.focalY != null ? d.focalY : 30;
     }
     renderHome();
-  }, (err) => { console.error("Chapters settings error:", err); });
+  }, (err) => { console.error("Duo(you) settings error:", err); });
+
 
   onSnapshot(doc(db, "settings", "story"), (snap) => {
     if (snap.exists()) {
@@ -1320,17 +1844,21 @@
     e.target.value = '';
   };
 
-  window.pickChaptersCover = (e) => {
+  window.pickDuo = (who, e) => {
     if (e) e.stopPropagation();
-    document.getElementById('chaptersFile').click();
+    if (!window.isEditUnlocked || !window.isEditUnlocked()) return;
+    window._duoWho = who;
+    document.getElementById('duoFile').click();
   };
 
-  window.handleChaptersCoverPick = async (e) => {
+  window.handleDuoPick = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
     e.target.value = '';
-    window._coverMode = 'chapters';
-    await _openCoverModal(file, settings.chaptersFocalY ?? 22, 'Change chapters cover', 'Save chapters cover');
+    const who = window._duoWho || 'you';
+    window._coverMode = 'duo_' + who;
+    const curY = who === 'you' ? (settings.duoYouFocalY ?? 30) : (settings.duoHerFocalY ?? 30);
+    await _openCoverModal(file, curY, who === 'you' ? "Sandy's photo" : "Arpita's photo", 'Save photo');
   };
 
   window.pickCover = (e) => {
@@ -1443,8 +1971,8 @@
         coverFocalY: Math.round(currentFocalY)
       });
     } else {
-      if (window._coverMode === 'chapters') {
-        await setDoc(doc(db, "settings", "chapters"), {
+      if (window._coverMode === 'duo_you' || window._coverMode === 'duo_her') {
+        await setDoc(doc(db, "settings", window._coverMode), {
           image: finalUrl,
           focalY: Math.round(currentFocalY),
           updatedAt: serverTimestamp()
@@ -1923,112 +2451,179 @@
     }
   };
 
+  window._tdManage = false;
+  window._tdFilter = 'all';
+
+  function applyTdManage() {
+    document.getElementById('tripDetail').classList.toggle('manage-mode', !!window._tdManage);
+    const btn = document.getElementById('tdManageBtn');
+    btn.classList.toggle('active', !!window._tdManage);
+    btn.textContent = window._tdManage ? 'Done' : 'Manage';
+  }
+
+  window.toggleTripManage = () => {
+    window._tdManage = !window._tdManage;
+    applyTdManage();
+  };
+
+  window.tdPickCover = () => { if (currentTripId) pickTripCover(currentTripId); };
+
+  function applyTdFilter() {
+    const f = window._tdFilter || 'all';
+    document.querySelectorAll('#tdCategories .td-cat-section').forEach(x => {
+      x.style.display = (f === 'all' || x.dataset.category === f) ? '' : 'none';
+    });
+    document.querySelectorAll('#tdFilters .td-filter').forEach(b => {
+      b.classList.toggle('active', b.dataset.f === f);
+    });
+  }
+
   window.openTrip = (tripId) => {
     const trip = trips.find(t => t.id === tripId);
     if (!trip) { toast("Trip not found"); return; }
+    const isNewOpen = currentTripId !== tripId;
     currentTripId = tripId;
+    if (isNewOpen) { window._tdFilter = 'all'; window._tdManage = false; }
 
-    document.getElementById('tdTitle').innerHTML = escapeHtml(trip.name) + (trip.emoji ? ' <span>' + trip.emoji + '</span>' : '');
-
-    const dateStr = (trip.startDate && trip.endDate)
-      ? formatDate(trip.startDate) + ' - ' + formatDate(trip.endDate)
-      : (trip.startDate ? formatDate(trip.startDate) : '');
-    document.getElementById('tdDates').textContent = dateStr;
-    document.getElementById('tdDates').style.display = dateStr ? 'block' : 'none';
-
-    document.getElementById('tdLocs').textContent = trip.locations || '';
-    document.getElementById('tdLocs').style.display = trip.locations ? 'block' : 'none';
+    const pad2 = n => String(n).padStart(2, '0');
+    const tripIdx = Math.max(0, trips.findIndex(t => t.id === tripId));
+    const chapterNo = pad2(tripIdx + 1);
+    const ords = ['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
 
     const photos = memories.filter(m => m.tripId === tripId);
     const cats = {};
     photos.forEach(m => { const c = m.category || 'Little moments'; (cats[c] = cats[c] || []).push(m); });
     const catNames = Object.keys(cats);
+    if (window._tdFilter !== 'all' && !catNames.includes(window._tdFilter)) window._tdFilter = 'all';
 
-    document.getElementById('tdPill').innerHTML = '&#128247; ' + photos.length + ' Photo' + (photos.length===1?'':'s') + ' &middot; ' + catNames.length + ' categor' + (catNames.length===1?'y':'ies');
+    // Header
+    document.getElementById('tdKicker').textContent =
+      'Chapter ' + chapterNo + ' \u00b7 ' + (trip.locations ? trip.locations : 'Our story');
+    document.getElementById('tdTitle').innerHTML =
+      escapeHtml(trip.name) + '.' + (trip.emoji ? ' <span class="temoji">' + trip.emoji + '</span>' : '');
+    document.getElementById('tdNote').textContent = trip.note ||
+      (photos.length
+        ? photos.length + ' memor' + (photos.length === 1 ? 'y' : 'ies') + ', one chapter we can return to whenever we want.'
+        : 'A brand new chapter, waiting for its first memory.');
 
-    document.getElementById('tdNote').textContent = trip.note || '';
+    // Meta
+    const dateStr = (trip.startDate && trip.endDate)
+      ? formatDate(trip.startDate) + ' \u2013 ' + formatDate(trip.endDate)
+      : (trip.startDate ? formatDate(trip.startDate) : '');
+    document.getElementById('tdDates').textContent = dateStr;
+    document.getElementById('tdWhenWrap').style.display = dateStr ? '' : 'none';
+    document.getElementById('tdCount').textContent = pad2(photos.length) + ' photograph' + (photos.length === 1 ? '' : 's');
+    document.getElementById('tdLocs').textContent = trip.locations || '';
+    document.getElementById('tdWhereWrap').style.display = trip.locations ? '' : 'none';
 
-    const sb = document.getElementById('tdScrapbook');
-    const positions = [
-      {t: 20, l: 30,  w: 200, h: 240, r: -6},
-      {t: 0,  l: 240, w: 240, h: 200, r: 3},
-      {t: 220,l: 20,  w: 220, h: 210, r: 2},
-      {t: 200,l: 260, w: 200, h: 260, r: -4},
-      {t: 40, l: 500, w: 220, h: 300, r: 5},
-      {t: 340,l: 470, w: 240, h: 200, r: -3},
-    ];
-    const sample = photos.slice(0, 6);
-    if (sample.length === 0) {
-      sb.innerHTML = '<div style="padding: 40px; color: var(--ink-2); font-style: italic;">No photos yet. Click "+ Add photo to this trip" below.</div>';
+    // Cover
+    const coverEl = document.getElementById('tdCover');
+    const coverImg = document.getElementById('tdCoverImg');
+    const cover = trip.coverImage || (photos[0] && photos[0].image) || '';
+    const coverPos = trip.coverFocalY ?? (photos[0] && photos[0].focalY) ?? 22;
+    if (cover) {
+      coverEl.classList.remove('empty');
+      coverImg.src = cover;
+      coverImg.style.display = 'block';
+      coverImg.style.objectPosition = 'center ' + coverPos + '%';
     } else {
-      sb.innerHTML = sample.map((m, i) => {
-        const pp = positions[i];
-        return '<div class="polaroid" style="top:' + pp.t + 'px; left:' + pp.l + 'px; width:' + pp.w + 'px; height:' + pp.h + 'px; transform:rotate(' + pp.r + 'deg);">' +
-          '<img src="' + m.image + '" alt="" loading="lazy" style="object-position: center ' + (m.focalY ?? 22) + '%">' +
-          (m.caption ? '<div class="pcap">' + escapeHtml(m.caption) + '</div>' : '') +
-          '</div>';
-      }).join('');
+      coverEl.classList.add('empty');
+      coverImg.removeAttribute('src');
+      coverImg.style.display = 'none';
+    }
+    document.getElementById('tdCoverTitle').textContent =
+      tripIdx < ords.length ? 'Our ' + ords[tripIdx] + ' chapter' : 'Chapter ' + chapterNo;
+    let coverSub = trip.locations ? trip.locations.split(/[,;|]/)[0].trim() : trip.name;
+    if (trip.startDate) {
+      const sd = new Date(trip.startDate);
+      if (!isNaN(sd)) coverSub += ' \u00b7 ' + sd.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    }
+    document.getElementById('tdCoverSub').textContent = coverSub;
+
+    // Filters
+    const fEl = document.getElementById('tdFilters');
+    if (catNames.length === 0) {
+      fEl.innerHTML = '';
+    } else {
+      fEl.innerHTML =
+        '<button class="td-filter" data-f="all">All \u00b7 ' + pad2(photos.length) + '</button>' +
+        catNames.map(cn =>
+          '<button class="td-filter" data-f="' + escapeHtml(cn) + '">' +
+          escapeHtml(cn) + ' \u00b7 ' + pad2(cats[cn].length) + '</button>'
+        ).join('');
+      fEl.querySelectorAll('.td-filter').forEach(b => {
+        b.onclick = () => { window._tdFilter = b.dataset.f; applyTdFilter(); };
+      });
     }
 
+    // Category sections
     const catContainer = document.getElementById('tdCategories');
     if (catNames.length === 0) {
-      catContainer.innerHTML = '<div style="text-align:center; color:var(--ink-2); padding:40px;">No memories in this trip yet. Add one above!</div>';
+      catContainer.innerHTML =
+        '<div style="text-align:center; color:var(--ink-2); padding:60px 20px; font-size:13px;">' +
+        'No memories in this trip yet. Tap \u201c\uff0b Add photo\u201d above to start this chapter.</div>';
     } else {
+      let num = 0;
       catContainer.innerHTML = catNames.map(cn => {
         const list = cats[cn];
         const gridHtml = list.map(m => {
-          const catKey = (m.category || '').toLowerCase();
-          let iconClass = 'custom', glyph = '&#128247;';
-          if (catKey.includes('food'))                                 { iconClass = 'food';    glyph = '&#127860;'; }
-          else if (catKey.includes('place') || catKey.includes('roam')) { iconClass = 'places';  glyph = '&#127968;'; }
-          else if (catKey.includes('moment'))                          { iconClass = 'moments'; glyph = '&#10084;'; }
-          else if (catKey.includes('sunset'))                          { iconClass = 'sunsets'; glyph = '&#127774;'; }
-          else if (catKey.includes('us') || catKey.includes('together')) { iconClass = 'us';     glyph = '&#128107;'; }
+          num++;
           let niceDate = escapeHtml(m.date || '');
           if (m.dateISO) {
             const [y, mo, d] = m.dateISO.split('-').map(Number);
-            const dt = new Date(y, mo - 1, d);
-            niceDate = dt.toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+            niceDate = new Date(y, mo - 1, d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
           }
-          const capEsc = (m.caption || '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
-          return '<div class="cat-card' + (m.orientation === 'landscape' ? ' landscape' : '') + '">' +
-            '<img src="' + m.image + '" alt="" loading="lazy" style="object-position: center ' + (m.focalY ?? 22) + '%" onclick="openLightbox(\'' + m.id + '\')">' +
-            '<div class="cc-info">' +
-              '<div class="cc-head">' +
-                '<div class="cc-icon ' + iconClass + '">' + glyph + '</div>' +
-                '<div class="cc-text">' +
-                  '<div class="cc-title">' + escapeHtml(m.caption || 'Untitled') + '</div>' +
-                  (m.note ? '<div class="cc-sub">' + escapeHtml(m.note) + '</div>' : '') +
-                '</div>' +
+          return '<article class="td-memory' + (m.orientation === 'landscape' ? ' landscape' : '') + '">' +
+            '<div class="photo" onclick="openLightbox(\'' + m.id + '\')">' +
+              '<img src="' + m.image + '" alt="" loading="lazy" style="object-position:center ' + (m.focalY ?? 22) + '%">' +
+              '<span class="photo-num">' + pad2(num) + '</span>' +
+            '</div>' +
+            '<div class="details">' +
+              '<div class="details-top">' +
+                '<h3>' + escapeHtml(m.caption || 'Untitled') + '</h3>' +
+                '<span class="date">' + niceDate + '</span>' +
               '</div>' +
-              '<div class="cc-date-row">' +
-                '<span class="cc-cal">&#128197;</span>' +
-                '<span class="cc-date">' + niceDate + '</span>' +
-              '</div>' +
-              '<div class="cc-actions">' +
-                '<button class="cc-edit" onclick="editPhoto(\'' + m.id + '\')">Edit</button>' +
-                '<button class="cc-del" onclick="deletePhoto(\'' + m.id + '\')" title="Delete">&times;</button>' +
+              (m.note ? '<div class="mnote">' + escapeHtml(m.note) + '</div>' : '') +
+              '<div class="mcat">' + escapeHtml(cn) + '</div>' +
+              '<div class="manage-actions">' +
+                '<button class="small" onclick="editPhoto(\'' + m.id + '\')">Edit</button>' +
+                '<button class="small delete" onclick="deletePhoto(\'' + m.id + '\')">Delete</button>' +
               '</div>' +
             '</div>' +
-          '</div>';
+          '</article>';
         }).join('');
-        return '<div class="cat-section">' +
-          '<div class="cat-head">' +
-            '<h2>' + escapeHtml(cn) + ' <span class="cnt">' + list.length + ' photo' + (list.length===1?'':'s') + '</span></h2>' +
-            '<button class="add" onclick="tripAddPhoto(\'' + cn.replace(/'/g, "\\'") + '\')">+ Add photo</button>' +
+        return '<div class="td-cat-section" data-category="' + escapeHtml(cn) + '">' +
+          '<div class="td-cat-title">' +
+            '<h3>' + escapeHtml(cn) + '.</h3>' +
+            '<div class="td-cat-side">' +
+              '<span>' + pad2(list.length) + ' photograph' + (list.length === 1 ? '' : 's') + '</span>' +
+              '<button class="td-cat-add" data-cat="' + escapeHtml(cn) + '">\uff0b Add</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="cat-grid">' + gridHtml + '</div>' +
-          '</div>';
+          '<div class="td-cat-grid' + (list.length === 1 ? ' single' : '') + '">' + gridHtml + '</div>' +
+        '</div>';
       }).join('');
+      catContainer.querySelectorAll('.td-cat-add').forEach(b => {
+        b.onclick = () => tripAddPhoto(b.dataset.cat);
+      });
     }
+
+    // Closing line
+    document.getElementById('tdClosing').innerHTML =
+      '<span>Chapter ' + chapterNo + ' \u00b7 ' + photos.length + ' memor' + (photos.length === 1 ? 'y' : 'ies') + '</span>' +
+      '<em>More moments are waiting to be added.</em>';
+
+    applyTdManage();
+    applyTdFilter();
 
     document.getElementById('homeView').classList.add('hidden');
     document.getElementById('tripDetail').classList.add('active');
-    window.scrollTo({ top: 0 });
+    if (isNewOpen) window.scrollTo({ top: 0 });
   };
 
   window.goHome = () => {
     currentTripId = null;
+    window._tdManage = false;
     document.getElementById('homeView').classList.remove('hidden');
     document.getElementById('tripDetail').classList.remove('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2157,6 +2752,16 @@
   }
 
   function renderHome() {
+    const twoDigits = n => String(n).padStart(2, '0');
+    document.getElementById('liveTripCount').textContent = twoDigits(trips.length);
+    document.getElementById('liveMemoryCount').textContent = twoDigits(memories.length);
+    document.getElementById('liveTripLabel').textContent = trips.length === 1 ? 'Trip' : 'Trips';
+    document.getElementById('liveMemoryLabel').textContent = memories.length === 1 ? 'Memory' : 'Memories';
+    // Days together since 6 Nov 2023
+    const ANNIVERSARY = new Date(2023, 10, 6);
+    const daysTogether = Math.floor((Date.now() - ANNIVERSARY.getTime()) / 86400000);
+    document.getElementById('liveDaysCount').textContent = daysTogether.toLocaleString('en-IN');
+
     const hero = document.getElementById('heroCard');
     hero.querySelector('.placeholder')?.remove();
     if (settings.heroImage) {
@@ -2174,32 +2779,27 @@
       hero.insertBefore(pp, hero.querySelector('h1'));
     }
 
-    const stats = document.getElementById('statsCard');
-    stats.querySelector('.bg')?.remove();
-    stats.querySelector('.fade')?.remove();
-    if (settings.chaptersImage) {
-      stats.classList.remove('empty');
-      const bg = document.createElement('div'); bg.className = 'bg';
-      bg.style.backgroundImage = 'url("' + settings.chaptersImage + '")';
-      bg.style.backgroundPosition = 'center ' + (settings.chaptersFocalY ?? 22) + '%';
-      const fade = document.createElement('div'); fade.className = 'fade';
-      stats.insertBefore(bg, stats.firstChild);
-      stats.insertBefore(fade, stats.querySelector('h2'));
-    } else {
-      stats.classList.add('empty');
-    }
+    renderOnThisDay();
 
-    const list = document.getElementById('statList');
+    const slotYou = document.getElementById('duoSlotYou');
+    if (settings.duoYouImage) {
+      slotYou.classList.remove('empty');
+      slotYou.style.backgroundImage = 'url("' + settings.duoYouImage + '")';
+    } else { slotYou.classList.add('empty'); slotYou.style.backgroundImage = ''; }
+    const chRows = document.getElementById('chRows');
     if (trips.length === 0) {
-      list.innerHTML = '<div class="stat-row" onclick="openCreateTrip()"><span class="icon">+</span> Create your first trip</div>';
+      chRows.innerHTML = '<div class="ch-row" onclick="openCreateTrip()">' +
+        '<span class="ch-num">01</span><span class="ch-name">Start your first chapter</span>' +
+        '<span class="ch-count">&nbsp;</span><span class="ch-arrow">&rarr;</span></div>';
     } else {
-      list.innerHTML = trips.slice(0, 5).map((t, i) => {
+      chRows.innerHTML = trips.map((t, i) => {
         const cnt = memories.filter(m => m.tripId === t.id).length;
-        return '<div class="stat-row" onclick="openTrip(\'' + t.id + '\')">' +
-          '<span class="icon ' + ICON_COLORS[i % ICON_COLORS.length] + '">&#10003;</span> ' +
-          (t.emoji||'') + ' ' + escapeHtml(t.name) + ' &middot; ' + cnt + ' photo' + (cnt===1?'':'s') +
-          '</div>';
-      }).join('') + '<div class="stat-row" onclick="openCreateTrip()" style="background:rgba(255,255,255,0.75);"><span class="icon">+</span> Create a new trip</div>';
+        return '<div class="ch-row" onclick="openTrip(\'' + t.id + '\')">' +
+          '<span class="ch-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="ch-name">' + (t.emoji ? t.emoji + ' ' : '') + escapeHtml(t.name) + '</span>' +
+          '<span class="ch-count">' + String(cnt).padStart(2, '0') + ' photo' + (cnt===1?'':'s') + '</span>' +
+          '<span class="ch-arrow">&rarr;</span></div>';
+      }).join('');
     }
 
     const storyPhoto = document.getElementById('storyPhoto');
@@ -2253,33 +2853,140 @@
     });
     strip.innerHTML = stripHtml;
 
-    const tripsGrid = document.getElementById('tripsGrid');
-    const newTripCard = '<div class="trip-card new-trip" onclick="openCreateTrip()"><div style="text-align: center;"><div class="plus">+</div><div class="lbl">Create a Trip</div></div></div>';
-
-    if (trips.length === 0) {
-      tripsGrid.innerHTML = newTripCard;
-    } else {
-      tripsGrid.innerHTML = trips.map(t => {
-        const tripPhotos = memories.filter(m => m.tripId === t.id);
-        const cover = t.coverImage || (tripPhotos[0] && tripPhotos[0].image) || '';
-        const coverPos = t.coverFocalY ?? (tripPhotos[0] && tripPhotos[0].focalY) ?? 22;
-        const dateStr = (t.startDate && t.endDate)
-          ? formatDate(t.startDate) + ' - ' + formatDate(t.endDate)
-          : (t.startDate ? formatDate(t.startDate) : '');
-        return '<div class="trip-card" onclick="openTrip(\'' + t.id + '\')">' +
-          '<div class="cover" style="' + (cover ? 'background-image:url(\'' + cover + '\'); background-position: center ' + coverPos + '%;' : '') + '">' +
-            '<button class="trip-cover-btn" onclick="event.stopPropagation(); pickTripCover(\'' + t.id + '\')">Set cover</button>' +
-          '</div>' +
-          '<div class="t-title">' + escapeHtml(t.name) + (t.emoji ? ' <span>' + t.emoji + '</span>' : '') + '</div>' +
-          '<div class="t-meta">' + dateStr + (t.locations ? ' &middot; ' + escapeHtml(t.locations) : '') + '</div>' +
-          '<div class="t-pill">&#128247; ' + tripPhotos.length + ' Photo' + (tripPhotos.length===1?'':'s') + '</div>' +
-          '</div>';
-      }).join('') + newTripCard;
-    }
-
     document.getElementById('chapterCountLabel').textContent =
       trips.length + ' trip' + (trips.length===1?'':'s') + ' \u00b7 ' + memories.length + ' memor' + (memories.length===1?'y':'ies');
   }
+
+  function renderOnThisDay() {
+    const otd = document.getElementById('otdCard');
+    if (!otd) return;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const MS = 86400000;
+    const candidates = memories
+      .filter(m => m.createdAt && m.createdAt.toDate && m.image)
+      .map(m => ({ m, d: m.createdAt.toDate() }))
+      .filter(x => (now - x.d) / MS >= 28)
+      .filter(x => {
+        const anchored = new Date(now.getFullYear(), x.d.getMonth(), x.d.getDate());
+        let diff = Math.abs(anchored - today) / MS;
+        diff = Math.min(diff, 365 - diff);
+        return diff <= 3;
+      })
+      .sort((a, b) => b.d - a.d);
+    if (candidates.length === 0) { otd.style.display = 'none'; return; }
+    const { m, d } = candidates[0];
+    const trip = trips.find(t => t.id === m.tripId);
+    const months = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+    const years = Math.round(months / 12);
+    const ago = months >= 11
+      ? (years <= 1 ? 'One year ago' : years + ' years ago')
+      : (months <= 1 ? 'One month ago' : months + ' months ago');
+    const place = trip ? escapeHtml(trip.name) : 'us';
+    const cap = (m.caption && m.caption !== 'Untitled') ? escapeHtml(m.caption) : '';
+    const dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    otd.innerHTML =
+      '<div class="otd-ph" style="background-image:url(\'' + m.image + '\'); background-position: center ' + (m.focalY ?? 22) + '%;"></div>' +
+      '<div class="otd-bd">' +
+        '<div class="otd-kicker">On this day</div>' +
+        '<h3>' + ago + ', <em>' + place + '.</em></h3>' +
+        '<div class="otd-m">' + (cap ? '&ldquo;' + cap + '&rdquo; &middot; ' : '') + dateStr + '</div>' +
+        (m.tripId ? '<span class="otd-go" onclick="openTrip(\'' + m.tripId + '\')">Revisit this chapter &rarr;</span>' : '') +
+      '</div>';
+    otd.style.display = 'grid';
+  }
+
+  function renderDreams() {
+    const rows = document.getElementById('uwRows');
+    if (!rows) return;
+    if (dreams.length === 0) {
+      rows.innerHTML = '<div class="uw-empty">The someday list is still brewing...</div>';
+      return;
+    }
+    rows.innerHTML = dreams.map(d => {
+      return '<div class="uw-row' + (d.done ? ' done' : '') + '" onclick="toggleDream(\'' + d.id + '\', ' + (d.done ? 'true' : 'false') + ')">' +
+        '<span class="uw-tick"></span>' +
+        '<span class="uw-name">' + escapeHtml(d.name) + '</span>' +
+        '<span class="uw-tag">' + (d.done ? 'Written!' : 'Someday') + '</span>' +
+        '<button class="uw-del" onclick="event.stopPropagation(); deleteDream(\'' + d.id + '\')" title="Remove">&times;</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  window.toggleDream = async (id, cur) => {
+    if (!window.isEditUnlocked()) { toast("Unlock editing from the footer first", 2200); return; }
+    try { await updateDoc(doc(db, "dreams", id), { done: !cur }); }
+    catch (err) { console.error(err); toast("Could not update", 2500); }
+  };
+
+  window.addDream = async () => {
+    if (!window.isEditUnlocked()) return;
+    const input = document.getElementById('uwInput');
+    const name = (input.value || '').trim();
+    if (!name) { input.focus(); return; }
+    input.value = '';
+    try {
+      await addDoc(collection(db, "dreams"), { name, done: false, createdAt: serverTimestamp() });
+      toast("&#10003; Dream added");
+    } catch (err) { console.error(err); toast("Could not save", 2500); }
+  };
+
+  window.deleteDream = async (id) => {
+    if (!confirm("Remove this dream from the list?")) return;
+    try { await deleteDoc(doc(db, "dreams", id)); }
+    catch (err) { console.error(err); toast("Could not delete", 2500); }
+  };
+
+  // ==== PIN edit-lock ====
+  const EDIT_PIN = "2926";
+  let editUnlocked = localStorage.getItem("us_edit_unlock") === "1";
+  let pinEntered = "";
+
+  function applyLock() {
+    document.body.classList.toggle("locked", !editUnlocked);
+    const pill = document.getElementById("lockPill");
+    if (pill) {
+      pill.classList.toggle("unlocked", editUnlocked);
+      pill.innerHTML = editUnlocked ? "&#128275; Editing" : "&#128274; Locked";
+    }
+    if (!editUnlocked && window._tdManage) { window._tdManage = false; applyTdManage(); }
+  }
+  window.isEditUnlocked = () => editUnlocked;
+
+  window.lockClick = () => {
+    if (editUnlocked) {
+      editUnlocked = false;
+      localStorage.setItem("us_edit_unlock", "0");
+      applyLock();
+      toast("&#128274; Editing locked");
+      return;
+    }
+    pinEntered = ""; paintPin();
+    document.getElementById("pinBackdrop").classList.add("show");
+  };
+  window.closePin = () => document.getElementById("pinBackdrop").classList.remove("show");
+  window.pinKey = (n) => {
+    if (pinEntered.length >= 4) return;
+    pinEntered += n; paintPin();
+    if (pinEntered.length === 4) setTimeout(checkPin, 160);
+  };
+  window.pinBack = () => { pinEntered = pinEntered.slice(0, -1); paintPin(); };
+  function paintPin() {
+    document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("fill", i < pinEntered.length));
+  }
+  function checkPin() {
+    if (pinEntered === EDIT_PIN) {
+      editUnlocked = true;
+      localStorage.setItem("us_edit_unlock", "1");
+      closePin(); applyLock();
+      toast("&#128275; Editing unlocked");
+    } else {
+      const m = document.getElementById("pinModal");
+      m.classList.add("shake"); setTimeout(() => m.classList.remove("shake"), 450);
+      pinEntered = ""; paintPin();
+    }
+  }
+  applyLock();
 
   // Expose renderHome for the album refresh
   window._renderHome = renderHome;
